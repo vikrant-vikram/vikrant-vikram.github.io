@@ -1,3 +1,0 @@
-## Imported Claude Cowork project instructions
-
-“Build a 3D interactive portfolio where the entire experience is structured as a galaxy. The system must begin with a big bang simulation, form a galaxy, and organize all projects as orbiting planets around a central star representing ‘Security’. Each planet must contain its own interactive detail world. Navigation must be driven by scroll-based camera transitions, not traditional UI. The system must be fully data-driven, scalable, and capable of adding new planets dynamically. Avoid standard UI metaphors. Everything must feel like a physical system governed by motion and structure.
