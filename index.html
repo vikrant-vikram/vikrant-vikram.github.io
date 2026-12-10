@@ -1,1262 +1,784 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>The Research Gazette — Bikrant Bikram Pratap Maurya</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Special+Elite&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vikrant Vikram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
-/* ═══════════════════════════════════════════════════
-   AGED PAPER BASE
-═══════════════════════════════════════════════════ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #F2F1EE;
+  --ink:      #141412;
+  --muted:    #787570;
+  --accent:   #3B6B52;
+  --accent-bg: rgba(59,107,82,.055);
+  --border:   #E0DED9;
+  --nav-h:    52px;
+  --bar-h:    30px;
+  --side:     196px;
+}
+
 html { scroll-behavior: smooth; }
 
 body {
-  background-color: #f2e8d0;
-  /* Layered paper aging — subtle horizontal lines like old newsprint */
-  background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px, transparent 27px,
-      rgba(139,109,56,0.06) 27px, rgba(139,109,56,0.06) 28px
-    ),
-    radial-gradient(ellipse at 20% 10%, rgba(200,160,80,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 90%, rgba(160,120,60,0.10) 0%, transparent 55%),
-    radial-gradient(ellipse at 50% 50%, rgba(242,232,208,1) 0%, rgba(220,200,160,1) 100%);
-  color: #1a0f00;
-  font-family: 'IM Fell English', serif;
-  -webkit-font-smoothing: antialiased;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14px;
+  cursor: none;
   overflow-x: hidden;
+  padding-bottom: var(--bar-h);
 }
 
-/* Vignette — edges darkened like an old page scan */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 50%,
-      transparent 60%,
-      rgba(80,50,10,0.22) 100%);
-  mix-blend-mode: multiply;
+/* CURSOR */
+#c-dot {
+  position: fixed; width: 6px; height: 6px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9000;
+  transform: translate(-50%,-50%);
+  transition: transform .2s, background .2s;
+}
+#c-ring {
+  position: fixed; width: 28px; height: 28px;
+  border: 1px solid rgba(59,107,82,.35); border-radius: 50%;
+  pointer-events: none; z-index: 8999;
+  transform: translate(-50%,-50%);
+}
+body.on-link #c-dot  { transform: translate(-50%,-50%) scale(2.5); background: var(--ink); }
+body.on-link #c-ring { opacity: 0; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 0;
+  z-index: 400;
 }
 
-/* Old CRT/print grain overlay */
-body::after {
-  content: '';
-  position: fixed; inset: 0; z-index: 9998; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity: 0.55;
+.n-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500; font-size: 13px;
+  color: var(--ink); text-decoration: none;
+  padding-right: 20px;
+  border-right: 1px solid var(--border);
+  margin-right: 4px;
+  letter-spacing: .02em;
 }
 
-a { text-decoration: none; color: inherit; }
-img { max-width: 100%; }
+.n-items { display: flex; gap: 0; list-style: none; }
 
-/* ═══════════════════════════════════════════════════
-   TYPOGRAPHY SCALE
-═══════════════════════════════════════════════════ */
-:root {
-  --ink:        #1a0f00;
-  --ink-med:    #3d2612;
-  --ink-faded:  #6b4c2a;
-  --ink-ghost:  #9b7a50;
-  --red:        #8b0000;
-  --paper:      #f2e8d0;
-  --paper-dark: #e8d8b0;
-  --rule:       #3d2612;
-  --rule-light: rgba(61,38,18,0.2);
+.n-item a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 14px; height: var(--nav-h);
+  color: var(--muted); text-decoration: none;
+  font-size: 11px; letter-spacing: .05em; font-weight: 400;
+  border-right: 1px solid var(--border);
+  transition: color .15s, background .15s;
+  user-select: none; white-space: nowrap;
 }
 
-/* ═══════════════════════════════════════════════════
-   SHARED LAYOUT
-═══════════════════════════════════════════════════ */
-.paper { max-width: 1080px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
-
-/* Column rules */
-.col-rule { width: 1px; background: var(--rule-light); }
-
-/* Ink rules */
-.rule-double {
-  border: none;
-  border-top: 3px double var(--rule);
-  margin: 0;
-}
-.rule-single {
-  border: none;
-  border-top: 1px solid var(--rule);
-  margin: 0;
-}
-.rule-thick {
-  border: none;
-  border-top: 5px solid var(--ink);
-  margin: 0;
+.n-item a:hover, .n-item a.active {
+  color: var(--ink); background: var(--accent-bg);
 }
 
-/* Ornamental divider */
-.ornament {
-  text-align: center;
-  font-family: 'IM Fell English', serif;
-  font-size: 14px; color: var(--ink-med);
-  letter-spacing: 0.15em; line-height: 1;
-  padding: 6px 0;
+.n-key {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 15px; height: 15px;
+  border: 1px solid currentColor; border-radius: 2px;
+  font-size: 9px; opacity: .55; flex-shrink: 0;
+  line-height: 1;
 }
 
-/* Section label (like newspaper section header) */
-.section-flag {
-  font-family: 'Special Elite', cursive;
-  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
-  color: var(--paper); background: var(--ink);
-  display: inline-block; padding: 3px 12px;
-  margin-bottom: 10px;
+.n-right {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 8px;
 }
 
-/* ═══════════════════════════════════════════════════
-   MASTHEAD
-═══════════════════════════════════════════════════ */
-#masthead {
-  padding: 20px 32px 0;
-  max-width: 1080px; margin: 0 auto;
-  position: relative; z-index: 1;
+.sound-btn {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 10px; letter-spacing: .06em; color: var(--muted);
+  padding: 5px 11px; border: 1px solid var(--border); border-radius: 2px;
+  cursor: pointer; transition: all .15s; user-select: none;
+  font-family: 'DM Sans', sans-serif; background: none;
+}
+.sound-btn:hover { border-color: var(--accent); color: var(--accent); }
+.sound-btn.off { opacity: .4; }
+
+.cv-link {
+  font-size: 10px; letter-spacing: .08em; color: var(--muted);
+  text-decoration: none;
+  padding: 5px 13px; border: 1px solid var(--border); border-radius: 2px;
+  transition: all .15s;
+}
+.cv-link:hover { border-color: var(--accent); color: var(--accent); }
+
+/* HERO */
+.hero {
+  padding: calc(var(--nav-h) + 48px) 32px 44px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 32px; border-bottom: 1px solid var(--border);
 }
 
-.mast-top {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--rule);
-}
-.mast-top-left, .mast-top-right {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--ink-med);
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4.8rem, 10.5vw, 9.2rem);
+  font-weight: 300; line-height: .86;
+  letter-spacing: -.025em; color: var(--ink);
+  flex-shrink: 0;
 }
 
-.mast-title {
-  text-align: center;
-  padding: 12px 0 8px;
-  border-bottom: 3px double var(--rule);
-  position: relative;
+.hero-sup {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(.75rem, 1.3vw, 1rem);
+  font-weight: 300; letter-spacing: .01em;
+  color: var(--muted); margin-left: 10px;
+  vertical-align: super;
 }
-.mast-name {
-  font-family: 'UnifrakturMaguntia', cursive;
-  font-size: clamp(38px, 6.5vw, 78px);
-  color: var(--ink); line-height: 1;
-  letter-spacing: 0.01em;
+
+.hero-meta {
+  text-align: right; padding-bottom: 10px;
+  display: flex; flex-direction: column; gap: 5px;
+  flex-shrink: 0;
 }
-.mast-sub {
-  font-family: 'Playfair Display', serif; font-style: italic;
-  font-size: clamp(11px, 1.4vw, 14px);
-  color: var(--ink-med); letter-spacing: 0.18em;
+
+.hero-line { font-size: 11.5px; letter-spacing: .04em; color: var(--muted); }
+
+.hero-status {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 10px; letter-spacing: .08em; color: var(--accent);
   margin-top: 4px;
 }
 
-.mast-strip {
+.hero-pulse {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); flex-shrink: 0;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: .3; transform: scale(.85); }
+}
+
+/* KEY FLASH */
+#kf {
+  position: fixed; top: 62px; right: 22px; z-index: 500;
+  background: var(--ink); color: var(--bg);
+  font-size: 10px; letter-spacing: .1em; font-weight: 400;
+  padding: 7px 14px; border-radius: 2px;
+  opacity: 0; transform: translateY(-6px);
+  transition: opacity .15s, transform .15s;
+  pointer-events: none;
+  font-family: 'DM Sans', sans-serif;
+}
+#kf.show { opacity: 1; transform: translateY(0); }
+
+/* PAGE GRID */
+.page-grid {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center; gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.mast-date {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--ink-med);
-}
-.mast-edition {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.18em;
-  color: var(--red); text-align: center; white-space: nowrap;
-  padding: 0 20px;
-  border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
-}
-.mast-nav {
-  display: flex; justify-content: flex-end; gap: 18px;
-}
-.mast-nav a {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--ink-med); text-decoration: none;
-  transition: color 0.18s;
-}
-.mast-nav a:hover { color: var(--red); }
-.mast-nav a.mast-dl {
-  padding: 2px 8px;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-}
-.mast-nav a.mast-dl:hover { background: var(--ink); color: var(--paper); }
-
-/* ═══════════════════════════════════════════════════
-   FRONT PAGE — 3 COLUMN LAYOUT
-═══════════════════════════════════════════════════ */
-#front-page {
-  max-width: 1080px; margin: 0 auto;
-  padding: 0 32px;
-  position: relative; z-index: 1;
+  grid-template-columns: var(--side) 1fr;
+  border-bottom: 1px solid var(--border);
 }
 
-.front-grid {
-  display: grid;
-  grid-template-columns: 220px 1px 1fr 1px 220px;
-  gap: 0;
-  padding: 20px 0;
+/* SIDEBAR */
+.sidebar {
+  border-right: 1px solid var(--border);
+  padding: 24px 18px 32px;
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h) - var(--bar-h));
+  overflow-y: auto;
 }
-.front-col { padding: 0 20px; }
-.front-col:first-child { padding-left: 0; }
-.front-col:last-child  { padding-right: 0; }
 
-/* Left col — about/bio */
-/* Bio "portrait" — replaced with a heraldic engraving in place of a photo */
-.bio-headshot {
-  width: 100%; aspect-ratio: 5/6;
-  background: var(--paper-dark);
-  border: 1px solid var(--rule);
+.sb-label {
+  font-size: 9px; letter-spacing: .15em; color: var(--muted);
+  margin-bottom: 12px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sb-group { margin-bottom: 22px; }
+
+.f-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 5px 0; cursor: pointer;
+  font-size: 11px; color: var(--muted);
+  transition: color .13s; user-select: none;
+}
+.f-item:hover { color: var(--ink); }
+.f-item.active { color: var(--accent); }
+
+.f-box {
+  width: 10px; height: 10px;
+  border: 1px solid var(--border); border-radius: 1px;
+  flex-shrink: 0; transition: all .13s;
   display: flex; align-items: center; justify-content: center;
-  margin-bottom: 10px; position: relative; overflow: hidden;
-  padding: 4px;
 }
-.bio-headshot svg {
-  width: 100%; height: 100%;
-  color: var(--ink);
-}
-/* Subtle hatched paper texture behind the engraving */
-.bio-headshot::before {
-  content: '';
-  position: absolute; inset: 0; pointer-events: none;
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(61,38,18,0.05) 0px, rgba(61,38,18,0.05) 1px,
-    transparent 1px, transparent 7px
-  );
-}
-.bio-headshot-caption {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--ink-faded); text-align: center; margin-bottom: 14px;
+.f-item.active .f-box {
+  background: var(--accent); border-color: var(--accent);
 }
 
-.bio-text {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 13.5px; line-height: 1.75; color: var(--ink-med);
-  text-align: justify;
-}
-.bio-text p + p { text-indent: 1.2em; }
+.f-ct { margin-left: auto; font-size: 10px; color: var(--border); }
 
-.bio-stats-box {
-  border: 1px solid var(--rule);
-  padding: 10px;
-  margin-top: 14px;
-  background: var(--paper-dark);
-}
-.bio-stats-label {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--ink); text-align: center;
-  border-bottom: 1px solid var(--rule-light);
-  padding-bottom: 6px; margin-bottom: 8px;
-}
-.bio-stat-row {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 4px 0;
-  border-bottom: 1px dotted var(--rule-light);
-  font-family: 'Special Elite', cursive; font-size: 10px;
-}
-.bio-stat-row:last-child { border-bottom: none; }
-.bsr-k { color: var(--ink-faded); letter-spacing: 0.08em; }
-.bsr-v { color: var(--ink); font-weight: bold; }
+/* MAIN COLUMN */
+.main { }
 
-/* Center col — MAIN STORY */
-.main-story {}
-
-.story-kicker {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.35em; text-transform: uppercase;
-  color: var(--red); margin-bottom: 6px;
-}
-.story-headline {
-  font-family: 'Playfair Display', serif; font-weight: 900;
-  font-size: clamp(28px, 4.2vw, 48px); line-height: 1.02;
-  color: var(--ink); letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-.story-deck {
-  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400;
-  font-size: clamp(14px, 1.7vw, 18px); line-height: 1.45;
-  color: var(--ink-med); margin-bottom: 12px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--rule-light);
-}
-.story-byline {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--ink-faded); margin-bottom: 14px;
-  display: flex; gap: 14px; align-items: center;
-}
-.story-byline::after {
-  content: ''; flex: 1; height: 1px; background: var(--rule-light);
+.col-heads {
+  display: grid;
+  grid-template-columns: 108px 1fr 48px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: var(--nav-h); z-index: 10;
+  background: var(--bg);
 }
 
-.story-body {
-  font-family: 'IM Fell English', serif;
-  font-size: 14.5px; line-height: 1.75;
-  color: var(--ink); text-align: justify;
-  column-count: 2; column-gap: 22px;
-  column-rule: 1px solid var(--rule-light);
+.col-h {
+  font-size: 9px; letter-spacing: .14em; color: var(--muted);
 }
-.story-body p + p { text-indent: 1.2em; }
-.story-body .drop-cap::first-letter {
-  font-family: 'Playfair Display', serif; font-weight: 900;
-  font-size: 4.2em; line-height: 0.82;
-  float: left; margin: 0 6px 0 0;
-  color: var(--ink);
+.col-h::before { content: '/ '; }
+
+.sec-head {
+  padding: 16px 24px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 9.5px; letter-spacing: .14em; color: var(--muted);
+}
+.sec-head::before { content: '/ '; color: var(--border); }
+
+/* LIST ROWS */
+.list-row {
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.list-row.hidden { display: none; }
+
+.row-head {
+  display: grid;
+  grid-template-columns: 108px 1fr 48px;
+  align-items: center;
+  cursor: pointer;
+  transition: background .12s;
+}
+.row-head:hover { background: var(--accent-bg); }
+.list-row.open > .row-head { background: var(--accent-bg); }
+
+.row-date {
+  display: flex; align-items: center; gap: 8px;
+  padding: 18px 0 18px 24px;
+  font-size: 10.5px; letter-spacing: .06em; color: var(--muted);
+  flex-shrink: 0;
 }
 
-.pull-quote {
-  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
-  font-size: 16px; line-height: 1.4;
-  color: var(--ink);
-  border-top: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
-  padding: 10px 0; margin: 14px 0;
-  text-align: center; column-span: all;
+.row-dot {
+  width: 6px; height: 6px; border-radius: 1px;
+  background: var(--accent); flex-shrink: 0;
 }
 
-/* Right col — facts & figures */
-.sidebar-box {
-  border: 1px solid var(--rule);
-  margin-bottom: 16px; overflow: hidden;
-}
-.sidebar-box-head {
-  background: var(--ink); color: var(--paper);
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
-  padding: 5px 10px;
-}
-.sidebar-box-body { padding: 10px; }
-.sidebar-item {
-  padding: 6px 0; border-bottom: 1px dotted var(--rule-light);
-  font-family: 'IM Fell English', serif; font-style: italic; font-size: 12.5px;
-  line-height: 1.45; color: var(--ink-med);
-}
-.sidebar-item:last-child { border-bottom: none; }
-.sidebar-item strong { font-style: normal; color: var(--ink); }
-.sidebar-venue {
-  font-family: 'Special Elite', cursive; font-size: 9px;
-  color: var(--red); letter-spacing: 0.1em; display: block; margin-top: 1px;
-}
-/* Inline status tag on paper items — replaces the removed barometer bars */
-.pip-tag {
-  font-family: 'Special Elite', cursive;
-  font-size: 7.5px; letter-spacing: 0.14em; text-transform: uppercase;
-  padding: 1px 5px; margin-right: 6px;
-  display: inline-block; vertical-align: 1px;
-}
-.pip-tag.acc { border: 1px solid var(--ink); color: var(--ink); }
-.pip-tag.rev { border: 1px solid var(--red); color: var(--red); background: rgba(139,0,0,0.03); }
+.row-info { padding: 16px 16px 16px 0; }
 
-
-/* ═══════════════════════════════════════════════════
-   SECOND PAGE — RESEARCH DESK
-═══════════════════════════════════════════════════ */
-#research-desk {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px;
-  position: relative; z-index: 1;
-}
-.desk-header {
-  background: var(--ink); color: var(--paper);
-  padding: 8px 16px; margin-bottom: 0;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.desk-header-title {
-  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
-  font-size: 22px; letter-spacing: 0.02em;
-}
-.desk-header-sub {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
-  color: rgba(242,232,208,0.7);
-}
-.research-grid {
-  display: grid; grid-template-columns: repeat(2, 1fr);
-  border: 1px solid var(--rule); border-top: none;
-}
-.research-card {
-  padding: 18px 18px;
-  border-right: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  transition: background 0.2s;
-}
-.research-card:nth-child(2n) { border-right: none; }
-.research-card:nth-last-child(-n+2) { border-bottom: none; }
-.research-card:hover { background: rgba(61,38,18,0.04); }
-.rc-domain {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--red); margin-bottom: 6px;
-}
-.rc-title {
-  font-family: 'Playfair Display', serif; font-weight: 700;
-  font-size: 17px; line-height: 1.15; color: var(--ink);
-  margin-bottom: 8px; letter-spacing: -0.01em;
-}
-.rc-body {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 13px; line-height: 1.7; color: var(--ink-med);
-  text-align: justify;
+.row-title {
+  font-size: 13.5px; color: var(--ink); line-height: 1.4;
+  font-weight: 400;
 }
 
-/* ═══════════════════════════════════════════════════
-   PUBLICATIONS — LEDGER STYLE
-═══════════════════════════════════════════════════ */
-#pub-section {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px;
-  position: relative; z-index: 1;
-}
-.pub-ledger-head {
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--ink); color: var(--paper);
-  padding: 8px 14px;
-}
-.plh-title {
-  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700;
-  font-size: 20px;
-}
-.plh-count {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
-  color: rgba(242,232,208,0.7);
-}
-.plh-count.red { color: var(--red); background: var(--paper); padding: 2px 8px; }
-
-.pub-table {
-  width: 100%; border-collapse: collapse;
-  border: 1px solid var(--rule); border-top: none;
-}
-.pub-table th {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.25em; text-transform: uppercase;
-  color: var(--ink-faded);
-  background: var(--paper-dark);
-  border: 1px solid var(--rule-light);
-  padding: 7px 10px; text-align: left;
-  font-weight: normal;
-}
-.pub-table td {
-  padding: 11px 10px;
-  border: 1px solid var(--rule-light);
-  vertical-align: top;
-}
-.pub-table tr:hover td { background: rgba(61,38,18,0.04); }
-.pub-table tr.under-review td { background: rgba(139,0,0,0.03); }
-
-.pt-year {
-  font-family: 'Special Elite', cursive;
-  font-size: 11px; color: var(--ink-ghost); white-space: nowrap;
-}
-.pt-badge {
-  font-family: 'Special Elite', cursive;
-  font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
-  display: inline-block; padding: 2px 6px;
-  border: 1px solid; white-space: nowrap;
-}
-.pt-badge.acc { border-color: var(--ink); color: var(--ink); }
-.pt-badge.rev { border-color: var(--red); color: var(--red); }
-
-.pt-title {
-  font-family: 'Playfair Display', serif; font-weight: 700;
-  font-size: 14px; line-height: 1.3; color: var(--ink); margin-bottom: 4px;
-}
-.pt-summary {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 12.5px; line-height: 1.6; color: var(--ink-med);
-}
-.pt-venue {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.12em;
-  color: var(--red); white-space: nowrap;
-}
-.pt-tags { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
-.pt-tag {
-  font-family: 'Special Elite', cursive; font-size: 7.5px; letter-spacing: 0.1em;
-  padding: 1px 5px; border: 1px solid var(--rule-light); color: var(--ink-faded);
+.row-venue {
+  font-size: 10px; color: var(--muted); margin-top: 3px; letter-spacing: .03em;
 }
 
-/* ═══════════════════════════════════════════════════
-   CLASSIFIEDS — SKILLS
-═══════════════════════════════════════════════════ */
-#classifieds {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px;
-  position: relative; z-index: 1;
+.row-plus {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px; color: var(--muted); width: 48px;
+  align-self: stretch; flex-shrink: 0;
+  transition: transform .28s cubic-bezier(.4,0,.2,1), color .15s;
+  user-select: none;
 }
-.classifieds-header {
-  text-align: center; padding: 10px 0 6px;
-  border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule);
-  margin-bottom: 12px;
-}
-.classifieds-title {
-  font-family: 'Playfair Display', serif; font-weight: 900;
-  font-size: 22px; letter-spacing: 0.05em;
-  color: var(--ink);
-}
-.classifieds-sub {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
-  color: var(--ink-faded);
-}
-.classifieds-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 0;
-  border: 1px solid var(--rule);
-}
-.classified-col {
-  padding: 14px 14px;
-  border-right: 1px solid var(--rule);
-}
-.classified-col:last-child { border-right: none; }
-.cl-head {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--red); border-bottom: 1px solid var(--rule-light);
-  padding-bottom: 5px; margin-bottom: 10px;
-}
-.cl-item {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 13px; line-height: 1.55; color: var(--ink-med);
-  padding: 4px 0; border-bottom: 1px dotted var(--rule-light);
-}
-.cl-item:last-child { border-bottom: none; }
-.cl-item strong { font-style: normal; color: var(--ink); }
-
-/* ═══════════════════════════════════════════════════
-   CONTACT — LETTERS TO THE EDITOR
-═══════════════════════════════════════════════════ */
-#letters {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px;
-  position: relative; z-index: 1;
-}
-.letters-grid {
-  display: grid; grid-template-columns: 1fr 1px 320px;
-  gap: 0; padding: 20px 0;
-}
-.letters-main { padding-right: 28px; }
-.letters-aside { padding-left: 28px; }
-
-.letters-headline {
-  font-family: 'Playfair Display', serif; font-weight: 900;
-  font-size: 28px; line-height: 1.05; color: var(--ink);
-  margin-bottom: 6px; letter-spacing: -0.01em;
-}
-.letters-deck {
-  font-family: 'Playfair Display', serif; font-style: italic;
-  font-size: 15px; color: var(--ink-med); margin-bottom: 14px;
-  padding-bottom: 10px; border-bottom: 1px solid var(--rule-light);
-}
-.letters-body {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 14px; line-height: 1.75; color: var(--ink-med); margin-bottom: 18px;
-  text-align: justify;
+.list-row.open .row-plus {
+  transform: rotate(45deg); color: var(--accent);
 }
 
-.contact-card {
-  border: 1px solid var(--rule); margin-bottom: 0;
-  overflow: hidden;
-}
-.contact-card-head {
-  background: var(--ink); color: var(--paper);
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
-  padding: 5px 12px;
-}
-.contact-row-item {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--rule-light);
-}
-.contact-row-item:last-child { border-bottom: none; }
-.cri-k {
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--ink-faded); flex-shrink: 0; padding-right: 12px;
-}
-.cri-v a, .cri-v span {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 13px; color: var(--ink-med);
-  word-break: break-all; text-align: right; display: block;
-  transition: color 0.18s;
-}
-.cri-v a:hover { color: var(--red); }
-
-/* ═══════════════════════════════════════════════════
-   ADVERTISEMENT — UNIVERSE GATE
-═══════════════════════════════════════════════════ */
-#advertisement {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px;
-  position: relative; z-index: 1;
-}
-.ad-outer {
-  border: 3px double var(--rule);
-  padding: 22px 40px 28px;
-  margin: 24px 0;
-  text-align: center;
-  position: relative;
-  background: var(--paper-dark);
-}
-/* Single quiet ornament — one ✦ centered above the eyebrow */
-.ad-outer::before {
-  content: '✦';
-  display: block;
-  font-family: 'IM Fell English', serif; font-size: 20px;
-  color: var(--ink); margin-bottom: 6px;
-}
-.ad-inner { padding: 0; border: none; background: none; text-align: center; }
-
-.ad-eyebrow {
-  font-family: 'Special Elite', cursive;
-  font-size: 9.5px; letter-spacing: 0.42em; text-transform: uppercase;
-  color: var(--ink-faded); margin-bottom: 14px;
-}
-.ad-headline {
-  font-family: 'Playfair Display', serif; font-style: italic; font-weight: 900;
-  font-size: clamp(36px, 5.5vw, 68px); line-height: 0.95;
-  color: var(--ink); letter-spacing: -0.02em; margin-bottom: 10px;
-}
-.ad-sub {
-  font-family: 'IM Fell English', serif; font-style: italic;
-  font-size: 15px; line-height: 1.6; color: var(--ink-med);
-  max-width: 480px; margin: 0 auto 20px;
-}
-.ad-btn {
-  display: inline-block;
-  font-family: 'Playfair Display', serif; font-weight: 700; font-style: italic;
-  font-size: 18px; letter-spacing: 0.05em;
-  color: var(--paper); background: var(--ink);
-  padding: 12px 36px;
-  border: 2px solid var(--ink);
-  transition: all 0.22s;
-}
-.ad-btn:hover { background: var(--paper-dark); color: var(--ink); }
-.ad-small {
-  display: block; margin-top: 12px;
-  font-family: 'Special Elite', cursive;
-  font-size: 8.5px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--ink-ghost);
+/* ROW BODY — CSS grid 0fr→1fr animation */
+.row-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .38s cubic-bezier(.4,0,.2,1);
 }
 
-/* ═══════════════════════════════════════════════════
-   FOOTER
-═══════════════════════════════════════════════════ */
+.list-row.open .row-body {
+  grid-template-rows: 1fr;
+}
+
+.row-inner {
+  overflow: hidden; min-height: 0;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .38s cubic-bezier(.4,0,.2,1);
+}
+
+.list-row.open .row-inner {
+  grid-template-rows: 1fr;
+}
+
+.row-inner-content {
+  min-height: 0; overflow: hidden;
+  padding: 20px 24px 24px 108px;
+  border-top: 1px solid var(--border);
+}
+
+.row-abstract {
+  font-size: 12px; line-height: 1.9; color: var(--muted);
+  max-width: 560px; font-weight: 300;
+}
+
+.row-authors {
+  font-size: 10.5px; color: var(--muted); margin-top: 10px; opacity: .7;
+  font-weight: 300;
+}
+
+.row-badge {
+  display: inline-flex; margin-top: 12px;
+  font-size: 9px; letter-spacing: .1em; color: var(--accent);
+  padding: 3px 10px; border: 1px solid var(--accent);
+  border-radius: 1px;
+}
+
+.row-links{display:flex;gap:16px;margin-top:12px}
+.row-links a{font-size:10.5px;letter-spacing:.06em;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(59,107,82,.3)}
+.row-links a:hover{border-color:var(--accent)}
+.empty{padding:28px 24px;font-size:12px;color:var(--muted)}
+
+/* ABOUT + CONTACT */
+.info-section {
+  display: grid;
+  grid-template-columns: var(--side) 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.info-label {
+  border-right: 1px solid var(--border);
+  padding: 48px 18px 48px;
+  font-size: 9px; letter-spacing: .14em; color: var(--muted);
+  display: flex; align-items: flex-start;
+}
+.info-label::before { content: '/ '; }
+
+.info-body { padding: 48px 32px 48px; }
+
+.info-body h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 300; line-height: 1.1;
+  margin-bottom: 20px; color: var(--ink); letter-spacing: -.01em;
+}
+
+.info-body p {
+  font-size: 12.5px; line-height: 1.95; color: var(--muted);
+  margin-bottom: 10px; max-width: 500px;
+}
+
+.contact-row {
+  display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px;
+}
+
+.contact-row a {
+  font-size: 11px; letter-spacing: .06em; color: var(--accent);
+  text-decoration: none; border-bottom: 1px solid rgba(59,107,82,.3);
+  padding-bottom: 2px; transition: border-color .2s;
+}
+.contact-row a:hover { border-color: var(--accent); }
+
+/* FOOTER */
 footer {
-  max-width: 1080px; margin: 0 auto; padding: 0 32px 32px;
-  position: relative; z-index: 1;
-}
-.footer-inner {
-  border-top: 3px double var(--rule);
-  padding-top: 12px;
-  display: flex; justify-content: space-between; align-items: baseline;
-}
-.footer-copy {
-  font-family: 'Special Elite', cursive;
-  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
-  color: var(--ink-faded);
-}
-.footer-ornament {
-  font-family: 'IM Fell English', serif; font-size: 14px; color: var(--ink-ghost);
-  letter-spacing: 0.3em;
+  padding: 18px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 10px; letter-spacing: .06em; color: var(--muted);
+  border-top: 1px solid var(--border);
 }
 
-/* ═══════════════════════════════════════════════════
-   REVEAL ANIMATIONS
-═══════════════════════════════════════════════════ */
-.r-up {
-  opacity: 0; transform: translateY(14px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+/* STATUS BAR */
+#statusbar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: var(--bar-h);
+  background: var(--accent);
+  display: flex; align-items: center;
+  padding: 0 18px; gap: 18px; z-index: 400;
+  font-size: 9px; letter-spacing: .1em;
+  color: rgba(255,255,255,.65);
 }
-.r-up.vis { opacity: 1; transform: translateY(0); }
 
-/* Spacing helpers */
-.mt8  { margin-top: 8px; }
-.mt14 { margin-top: 14px; }
-.mt20 { margin-top: 20px; }
-.mt28 { margin-top: 28px; }
-.mb8  { margin-bottom: 8px; }
-.mb14 { margin-bottom: 14px; }
-.mb20 { margin-bottom: 20px; }
-.mb28 { margin-bottom: 28px; }
+.sb-item { display: flex; align-items: center; gap: 5px; }
 
-/* ═══════════════════════════════════════════════════
-   MOBILE RESPONSIVE
-═══════════════════════════════════════════════════ */
-@media (max-width: 860px) {
-  .paper, #masthead, #front-page, #research-desk, #pub-section,
-  #classifieds, #letters, #advertisement, footer { padding-left: 20px; padding-right: 20px; }
-
-  .front-grid { grid-template-columns: 1fr; }
-  .front-col { padding: 14px 0; border-bottom: 1px solid var(--rule-light); }
-  .front-col:last-child { border-bottom: none; }
-  .col-rule { display: none; }
-  .story-body { column-count: 1; }
-
-  .research-grid { grid-template-columns: 1fr; }
-  .research-card { border-right: none; }
-
-  .classifieds-grid { grid-template-columns: 1fr; }
-  .classified-col { border-right: none; border-bottom: 1px solid var(--rule); }
-  .classified-col:last-child { border-bottom: none; }
-
-  .letters-grid { grid-template-columns: 1fr; }
-  .letters-main { padding-right: 0; margin-bottom: 20px; }
-  .letters-aside { padding-left: 0; }
-  .col-rule { display: none; }
-
-  .mast-strip { grid-template-columns: 1fr 1fr; }
-  .mast-nav { display: none; }
-  .mast-edition { border: none; }
-
-  .pub-table th:nth-child(4), .pub-table td:nth-child(4) { display: none; }
+.sb-k {
+  background: rgba(255,255,255,.18); border-radius: 2px;
+  padding: 1px 5px; font-size: 8px;
+  color: rgba(255,255,255,.85);
 }
-@media (max-width: 560px) {
-  .mast-name { font-size: 32px; }
-  .story-headline { font-size: 26px; }
-  .ad-headline { font-size: 32px; }
-  .pub-table th:nth-child(3), .pub-table td:nth-child(3) { display: none; }
-  .bio-headshot { display: none; }
+
+.sb-sep { opacity: .3; }
+.sb-right { margin-left: auto; opacity: .45; font-size: 8.5px; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .page-grid { grid-template-columns: 1fr; }
+  .info-section { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .info-label { display: none; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .hero-meta { text-align: left; }
+  .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); }
+  .col-heads { grid-template-columns: 86px 1fr 36px; }
+  .row-head   { grid-template-columns: 86px 1fr 36px; }
+  .row-date   { padding-left: 14px; }
+  .row-inner-content { padding-left: 86px; }
+  #statusbar  { gap: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-body, .row-inner, .row-plus, #c-dot, #c-ring, .hero-pulse {
+    transition: none; animation: none;
+  }
 }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════
-     MASTHEAD
-══════════════════════════════ -->
-<header id="masthead">
-  <div class="mast-top">
-    <span class="mast-top-left">Established 2024 &nbsp;·&nbsp; New Delhi, India</span>
-    <span class="mast-top-right">Special Research Edition</span>
+<div id="c-dot"></div>
+<div id="c-ring"></div>
+<div id="kf"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#top" class="n-logo">V·V</a>
+  <ul class="n-items">
+    <li class="n-item"><a href="#research" data-key="R"><span class="n-key">R</span> Research</a></li>
+    <li class="n-item"><a href="#writing"  data-key="W"><span class="n-key">W</span> Writing</a></li>
+    <li class="n-item"><a href="#about"    data-key="A"><span class="n-key">A</span> About</a></li>
+    <li class="n-item"><a href="#contact"  data-key="C"><span class="n-key">C</span> Contact</a></li>
+  </ul>
+  <div class="n-right">
+    <button class="sound-btn" id="soundBtn" title="Toggle audio [S]">
+      <svg id="soundIcon" width="11" height="11" viewBox="0 0 12 12" fill="none">
+        <path d="M1 4h2l3-3v10L3 8H1V4z" fill="currentColor"/>
+        <path d="M8 2.5a5 5 0 010 7M9.5 1a7.5 7.5 0 010 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Sound
+    </button>
+    <a href="#" class="cv-link" id="cvLink">CV</a>
   </div>
+</nav>
 
-  <div class="mast-title">
-    <div class="mast-name">The Research Gazette</div>
-    <div class="mast-sub">
-      Bikrant Bikram Pratap Maurya &nbsp;·&nbsp; M.Tech, Computer Science &nbsp;·&nbsp; IIIT-Delhi
-    </div>
+<!-- HERO -->
+<div class="hero" id="top">
+  <div>
+    <div class="hero-name"><span id="heroName"></span><span class="hero-sup" id="paperCount"></span></div>
   </div>
+  <div class="hero-meta" id="heroMeta"></div>
+</div>
+<!-- PAGE GRID -->
+<div class="page-grid">
 
-  <div class="mast-strip">
-    <span class="mast-date">Thursday, May 7th, 2026 &nbsp;·&nbsp; Delhi, India</span>
-    <span class="mast-edition">★ &nbsp; Publications &nbsp;·&nbsp; Five Accepted &nbsp; ★</span>
-    <nav class="mast-nav">
-      <a href="https://scholar.google.com/scholar?q=Bikrant+Bikram+Pratap+Maurya" target="_blank" rel="noopener">Scholar</a>
-      <a href="https://github.com/vikrant-vikram" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/vikrant-vikram-a07418185" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="resume.pdf" download="Bikrant_Bikram_Resume.pdf" class="mast-dl">Curriculum Vitæ</a>
-    </nav>
-  </div>
-</header>
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar"></aside>
 
-<!-- ══════════════════════════
-     FRONT PAGE
-══════════════════════════════ -->
-<div id="front-page">
-  <hr class="rule-thick mt8">
-  <div class="front-grid">
-
-    <!-- LEFT: bio -->
-    <div class="front-col r-up">
-      <div class="section-flag">About the Author</div>
-
-      <div class="bio-headshot" aria-label="Heraldic emblem of the researcher">
-        <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg"
-             fill="none" stroke="currentColor" stroke-width="0.7"
-             preserveAspectRatio="xMidYMid meet" role="img"
-             aria-label="Coat of arms combining an eye, sound waves, hyperbolic disc, and open book">
-          <!-- Star crown -->
-          <path d="M100 10 L 103 20 L 113 22 L 103 24 L 100 34 L 97 24 L 87 22 L 97 20 Z" fill="currentColor"/>
-          <path d="M78 22 L 80 27 L 85 28 L 80 29 L 78 34 L 76 29 L 71 28 L 76 27 Z" fill="currentColor" opacity="0.65"/>
-          <path d="M122 22 L 124 27 L 129 28 L 124 29 L 122 34 L 120 29 L 115 28 L 120 27 Z" fill="currentColor" opacity="0.65"/>
-
-          <!-- Outer frame with double rule (like the newspaper) -->
-          <rect x="16" y="42" width="168" height="176" stroke-width="1.4"/>
-          <rect x="20" y="46" width="160" height="168" stroke-width="0.35"/>
-          <!-- Corner ornaments -->
-          <circle cx="28" cy="54" r="1.6" fill="currentColor"/>
-          <circle cx="172" cy="54" r="1.6" fill="currentColor"/>
-          <circle cx="28" cy="206" r="1.6" fill="currentColor"/>
-          <circle cx="172" cy="206" r="1.6" fill="currentColor"/>
-          <path d="M20 60 L 26 60 M 20 60 L 20 66" stroke-width="0.5"/>
-          <path d="M180 60 L 174 60 M 180 60 L 180 66" stroke-width="0.5"/>
-          <path d="M20 200 L 26 200 M 20 200 L 20 194" stroke-width="0.5"/>
-          <path d="M180 200 L 174 200 M 180 200 L 180 194" stroke-width="0.5"/>
-
-          <!-- Shield -->
-          <path d="M100 60 L 68 74 L 68 132 Q 68 172 100 192 Q 132 172 132 132 L 132 74 Z" stroke-width="1.1"/>
-          <!-- Inner shield line for hatched depth -->
-          <path d="M100 66 L 74 78 L 74 130 Q 74 168 100 186 Q 126 168 126 130 L 126 78 Z" stroke-width="0.35" opacity="0.6"/>
-
-          <!-- Shield quartering -->
-          <line x1="100" y1="60" x2="100" y2="188" stroke-width="0.5"/>
-          <line x1="70" y1="126" x2="130" y2="126" stroke-width="0.5"/>
-
-          <!-- Q1 top-left: Eye of Security -->
-          <g transform="translate(85 96)">
-            <ellipse cx="0" cy="0" rx="11" ry="6"/>
-            <circle cx="0" cy="0" r="3.4" fill="currentColor"/>
-            <circle cx="0" cy="0" r="1.2" fill="var(--paper)"/>
-            <line x1="0" y1="-10" x2="0" y2="-14" stroke-width="0.5"/>
-            <line x1="-9" y1="-6" x2="-13" y2="-10" stroke-width="0.5"/>
-            <line x1="9" y1="-6" x2="13" y2="-10" stroke-width="0.5"/>
-          </g>
-
-          <!-- Q2 top-right: sound wave (acoustic side-channel) -->
-          <g transform="translate(107 96)">
-            <path d="M0 -6 Q 3 -10 6 -6 Q 9 -2 12 -6 Q 15 -10 18 -6 Q 21 -2 24 -6"/>
-            <path d="M0 0 Q 3 -4 6 0 Q 9 4 12 0 Q 15 -4 18 0 Q 21 4 24 0"/>
-            <path d="M0 6 Q 3 2 6 6 Q 9 10 12 6 Q 15 2 18 6 Q 21 10 24 6"/>
-          </g>
-
-          <!-- Q3 bottom-left: Poincaré (hyperbolic) disc -->
-          <g transform="translate(85 154)">
-            <circle cx="0" cy="0" r="14"/>
-            <circle cx="0" cy="0" r="10" opacity="0.35"/>
-            <path d="M-13 0 Q 0 -13 13 0 Q 0 13 -13 0" stroke-opacity="0.7"/>
-            <path d="M0 -13 Q 13 0 0 13 Q -13 0 0 -13" stroke-opacity="0.7"/>
-            <path d="M-10 -6 Q 0 6 10 -6" stroke-opacity="0.45"/>
-            <path d="M-10 6 Q 0 -6 10 6" stroke-opacity="0.45"/>
-            <circle cx="0" cy="0" r="1.4" fill="currentColor"/>
-            <circle cx="-5" cy="-3" r="0.7" fill="currentColor"/>
-            <circle cx="6" cy="3" r="0.7" fill="currentColor"/>
-            <circle cx="4" cy="-6" r="0.55" fill="currentColor"/>
-            <circle cx="-6" cy="5" r="0.55" fill="currentColor"/>
-          </g>
-
-          <!-- Q4 bottom-right: Open book (scholarship) -->
-          <g transform="translate(120 154)">
-            <path d="M-14 -12 L -14 12 L 0 14 L 0 -10 Z" stroke-width="0.6"/>
-            <path d="M14 -12 L 14 12 L 0 14 L 0 -10 Z" stroke-width="0.6"/>
-            <line x1="-12" y1="-6" x2="-2" y2="-6" stroke-width="0.35"/>
-            <line x1="-12" y1="-2" x2="-2" y2="-2" stroke-width="0.35"/>
-            <line x1="-12" y1="2"  x2="-2" y2="2"  stroke-width="0.35"/>
-            <line x1="-12" y1="6"  x2="-2" y2="6"  stroke-width="0.35"/>
-            <line x1="2"  y1="-6" x2="12" y2="-6" stroke-width="0.35"/>
-            <line x1="2"  y1="-2" x2="12" y2="-2" stroke-width="0.35"/>
-            <line x1="2"  y1="2"  x2="12" y2="2"  stroke-width="0.35"/>
-            <line x1="2"  y1="6"  x2="12" y2="6"  stroke-width="0.35"/>
-            <line x1="0" y1="-10" x2="0" y2="14" stroke-width="0.5"/>
-          </g>
-
-          <!-- Banner scroll under shield with initials -->
-          <path d="M40 196 Q 100 202 160 196 L 164 214 Q 100 220 36 214 Z" fill="currentColor" stroke-width="0.6"/>
-          <path d="M36 214 L 32 220 L 40 216" fill="currentColor"/>
-          <path d="M164 214 L 168 220 L 160 216" fill="currentColor"/>
-          <text x="100" y="210" text-anchor="middle" fill="#f2e8d0"
-                font-family="'IM Fell English', serif" font-style="italic"
-                font-size="9" letter-spacing="2.5">
-            B · B · P · M
-          </text>
-
-          <!-- Motto ribbon at very bottom of frame -->
-          <text x="100" y="234" text-anchor="middle" fill="currentColor"
-                font-family="'Special Elite', cursive" font-size="4.2" letter-spacing="1.5">
-            MODEL·THE·ADVERSARY·FIRST
-          </text>
-
-          <!-- Fine engraver hatching along the shield edges -->
-          <g stroke-width="0.25" opacity="0.35">
-            <line x1="70" y1="76" x2="72" y2="80"/>
-            <line x1="72" y1="76" x2="74" y2="80"/>
-            <line x1="128" y1="76" x2="126" y2="80"/>
-            <line x1="130" y1="76" x2="128" y2="80"/>
-            <line x1="70" y1="170" x2="74" y2="172"/>
-            <line x1="130" y1="170" x2="126" y2="172"/>
-          </g>
-        </svg>
-      </div>
-      <div class="bio-headshot-caption">Fig. I — Emblem of the Researcher's Devices</div>
-
-      <div class="bio-text">
-        <p>Mr. Bikrant Bikram Pratap Maurya is a second-year M.Tech scholar at the Indraprastha Institute of Information Technology, Delhi, where he conducts research at the crossroads of computer security and machine learning.</p>
-        <p>Guided by the conviction that one must model the adversary before designing the model, he has published five research papers across some of the field's foremost international venues.</p>
-        <p>He is available for doctoral positions and research collaborations worldwide.</p>
-      </div>
-
-      <div class="bio-stats-box mt14">
-        <div class="bio-stats-label">At a Glance</div>
-        <div class="bio-stat-row"><span class="bsr-k">Institution</span><span class="bsr-v">IIIT-Delhi</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Programme</span><span class="bsr-v">M.Tech CSE</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Tenure</span><span class="bsr-v">2024 – 2026</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Papers total</span><span class="bsr-v">7</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Accepted</span><span class="bsr-v">4</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Under Review</span><span class="bsr-v">3</span></div>
-        <div class="bio-stat-row"><span class="bsr-k">Seeking</span><span class="bsr-v">PhD / Collab.</span></div>
-      </div>
+  <!-- MAIN -->
+  <main class="main">
+    <div class="col-heads">
+      <span class="col-h">Date</span>
+      <span class="col-h">Title</span>
     </div>
 
-    <!-- RULE -->
-    <div class="col-rule"></div>
+    <div class="sec-head" id="research">Research</div>
+    <div id="res-list"></div>
 
-    <!-- CENTRE: main story -->
-    <div class="front-col r-up">
-      <div class="story-kicker">Breaking Research</div>
-      <h1 class="story-headline">
-        Scholar Publishes Five Papers<br>
-        on Security and Machine Learning<br>
-        Within a Single Academic Year
-      </h1>
-      <p class="story-deck">
-        Acoustic keystrokes recovered across hardware; LLM agents jailbroken by psychology;
-        malware classified in curved space — an astonishing year of inquiry at IIIT-Delhi.
-      </p>
-      <div class="story-byline">
-        By B. B. P. Maurya &nbsp;·&nbsp; IIIT-Delhi Correspondent
-      </div>
-      <div class="story-body">
-        <p class="drop-cap">In an era when the boundaries between security and machine learning grow ever more indistinct, one young researcher at the Indraprastha Institute of Information Technology has produced a body of work that demands the attention of the field.</p>
-        <p>Mr. Bikrant Bikram Pratap Maurya, a second-year M.Tech candidate, has this year seen four papers accepted at international venues of consequence — AsiaCCS, ICME, ICASSP, and AACL-IJCNLP — while submitting three further manuscripts to Interspeech and the ACM Conference on Computer and Communications Security.</p>
-        <div class="pull-quote">
-          "Security is the lens. Machine learning is the instrument. Every system must be designed as though the adversary has read the same papers."
-        </div>
-        <p>His research spans four principal territories: the reconstruction of keystrokes from acoustic emanations propagated across heterogeneous hardware; the susceptibility of large-language-model agents to psychology-informed jailbreak strategies; the classification of malware via hyperbolic cross-attention in curved geometric space; and the detection of conversational deception through positive-unlabelled learning.</p>
-        <p>A unifying thread runs through each body of work. Rather than treating threat models as an afterthought, Mr. Maurya insists on designing the adversary before designing the model — an approach that has yielded results robust to conditions that defeat contemporary baselines.</p>
-        <p>His DECKER framework, accepted at AsiaCCS 2026, achieves zero-shot transfer across unseen keyboard hardware — a milestone that prior domain-adaptation methods could not reach. His hyperbolic fusion work, appearing at ICASSP and ICME, demonstrates that the geometry of representation space is not a mere convenience but a principled choice with measurable consequences.</p>
-      </div>
-    </div>
-
-    <!-- RULE -->
-    <div class="col-rule"></div>
-
-    <!-- RIGHT: sidebar — a single "Papers in Play" box replaces the former three stacked panels -->
-    <div class="front-col r-up">
-      <div class="section-flag">Papers in Play</div>
-
-      <div class="sidebar-box">
-        <div class="sidebar-box-head">This Season's Manuscripts</div>
-        <div class="sidebar-box-body">
-          <div class="sidebar-item">
-            <span class="pip-tag acc">acc.</span>
-            <strong>DECKER</strong> — Cross-keyboard acoustic side-channels via domain-invariant embeddings.
-            <span class="sidebar-venue">AsiaCCS 2026</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag acc">acc.</span>
-            <strong>KEYAC &amp; KAN</strong> — Speech PTMs + nonlinear adaptation for ASCA.
-            <span class="sidebar-venue">Interspeech 2026</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag acc">acc.</span>
-            <strong>GoCoMA</strong> — Hyperbolic multimodal fusion for LLM code attribution.
-            <span class="sidebar-venue">ICME 2026</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag acc">acc.</span>
-            <strong>FOCA</strong> — Hyperbolic cross-attention for multimodal malware classification.
-            <span class="sidebar-venue">ICASSP 2026</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag acc">acc.</span>
-            <strong>CORAL</strong> — Deception detection via positive-unlabelled learning.
-            <span class="sidebar-venue">AACL-IJCNLP 2025</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag rev">rev.</span>
-            <strong>PsyAgent</strong> — Schema-bound defences vs. psychology-informed jailbreaks.
-            <span class="sidebar-venue">ACM CCS 2026</span>
-          </div>
-          <div class="sidebar-item">
-            <span class="pip-tag rev">rev.</span>
-            <strong>EvFlow-CTSSM</strong> — VoIP acoustic attacks via optimal transport.
-            <span class="sidebar-venue">Interspeech 2026</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div><!-- end front-grid -->
-  <hr class="rule-double mt8">
+    <div class="sec-head" id="writing">Writing</div>
+    <div id="wri-list"></div>
+  </main>
 </div>
 
-<!-- ══════════════════════════
-     RESEARCH DESK
-══════════════════════════════ -->
-<div id="research-desk" class="mt20">
-  <div class="desk-header">
-    <span class="desk-header-title">The Research Desk</span>
-    <span class="desk-header-sub">Fields of Investigation · Volume I</span>
-  </div>
-  <div class="research-grid">
-    <div class="research-card r-up">
-      <div class="rc-domain">Side-Channel Intelligence</div>
-      <div class="rc-title">Acoustic Side-Channel Attacks</div>
-      <div class="rc-body">The reconstruction of keystrokes from the sounds a keyboard produces — across Wi-Fi, over VoIP, on hardware never seen during training. Domain-invariant representations, zero-shot transfer, continuous sparse transduction over distorted channels.</div>
-    </div>
-    <div class="research-card r-up">
-      <div class="rc-domain">Agent Integrity</div>
-      <div class="rc-title">LLM Agent Security &amp; Jailbreaks</div>
-      <div class="rc-body">Psychology-informed adversarial prompts — authority, urgency, social pressure — deployed against tool-augmented multi-agent systems. Schema-bound defences, Trust-Decay effects, semantic steganography in enterprise pipelines.</div>
-    </div>
-    <div class="research-card r-up">
-      <div class="rc-domain">Adversarial Learning</div>
-      <div class="rc-title">Adversarial Machine Learning</div>
-      <div class="rc-body">Threat-aware model design from first principles. Domain shift treated not as nuisance but as active adversary. Representation learning that holds under attack — not merely on clean benchmarks where no adversary is present.</div>
-    </div>
-    <div class="research-card r-up">
-      <div class="rc-domain">Non-Euclidean Geometry</div>
-      <div class="rc-title">Hyperbolic Representation Learning</div>
-      <div class="rc-body">Curved-space geometry for hierarchical and compositional structure — where Euclidean embeddings break down and the Poincaré ball takes over. Applied to malware classification, LLM code attribution, and multimodal information fusion.</div>
-    </div>
-  </div>
-  <hr class="rule-double mt20">
+<!-- ABOUT -->
+<div class="info-section" id="about">
+  <div class="info-label">About</div>
+  <div class="info-body" id="aboutBody"></div>
 </div>
 
-<!-- ══════════════════════════
-     PUBLICATIONS LEDGER
-══════════════════════════════ -->
-<div id="pub-section" class="mt20">
-  <div class="pub-ledger-head">
-    <span class="plh-title">Publications Ledger</span>
-    <span class="plh-count">Accepted: 5 &nbsp;·&nbsp; Under Review: 2</span>
-  </div>
-  <table class="pub-table">
-    <thead>
-      <tr>
-        <th style="width:52px">Year</th>
-        <th style="width:110px">Status</th>
-        <th>Title &amp; Summary</th>
-        <th style="width:130px">Venue</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr class="r-up">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge acc">Accepted</span></td>
-        <td>
-          <div class="pt-title">DECKER: Domain-Invariant Embeddings for Cross-Keyboard Acoustic Side-Channels</div>
-          <div class="pt-summary">Zero-shot transfer across unseen keyboards via Keyboard Signature Normalisation and adversarial disentanglement. Robust cross-device inference without target-domain samples.</div>
-          <div class="pt-tags"><span class="pt-tag">audio ML</span><span class="pt-tag">domain shift</span><span class="pt-tag">contrastive</span></div>
-        </td>
-        <td class="pt-venue">AsiaCCS 2026<br>Side-Channel</td>
-      </tr>
-      <tr class="r-up">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge acc">Accepted</span></td>
-        <td>
-          <div class="pt-title">Impact Analysis of Speech Representation Learning Models for Acoustic Side-Channel Attack</div>
-          <div class="pt-summary">KEYAC dataset + KAN-based nonlinear adaptation establishes new SOTA for keyboard inference under severe codec distortion. WavLM most robust pretrained model.</div>
-          <div class="pt-tags"><span class="pt-tag">KEYAC</span><span class="pt-tag">KAN</span><span class="pt-tag">pretrained models</span></div>
-        </td>
-        <td class="pt-venue">Interspeech 2026<br>Acoustic SC</td>
-      </tr>
-
-      <tr class="r-up">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge acc">Accepted</span></td>
-        <td>
-          <div class="pt-title">GoCoMA: Hyperbolic Multimodal Fusion for LLM Code Attribution</div>
-          <div class="pt-summary">Geometry-aware attribution projecting code stylometry into a hyperbolic Poincaré ball. Geodesic-cosine cross-modal attention. Robust across 12 LLM families.</div>
-          <div class="pt-tags"><span class="pt-tag">LLMs</span><span class="pt-tag">hyperbolic</span><span class="pt-tag">attribution</span></div>
-        </td>
-        <td class="pt-venue">ICME 2026<br>Code Attribution</td>
-      </tr>
-      <tr class="r-up">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge acc">Accepted</span></td>
-        <td>
-          <div class="pt-title">FOCA: Hyperbolic Cross-Attention for Multimodal Malware Classification</div>
-          <div class="pt-summary">Hyperbolic cross-attention fusing behavioural and execution traces in curved space. State-of-the-art on cross-environment benchmarks.</div>
-          <div class="pt-tags"><span class="pt-tag">multimodal</span><span class="pt-tag">malware</span><span class="pt-tag">hyperbolic</span></div>
-        </td>
-        <td class="pt-venue">ICASSP 2026<br>Malware Analysis</td>
-      </tr>
-      <tr class="r-up">
-        <td class="pt-year">2025</td>
-        <td><span class="pt-badge acc">Accepted</span></td>
-        <td>
-          <div class="pt-title">CORAL: Socially-Aware Deception Detection via Positive-Unlabelled Learning</div>
-          <div class="pt-summary">PU learning over conversational social graphs for sparse-label deception detection. Models user interactions and relational context.</div>
-          <div class="pt-tags"><span class="pt-tag">NLP</span><span class="pt-tag">PU learning</span><span class="pt-tag">social graph</span></div>
-        </td>
-        <td class="pt-venue">AACL-IJCNLP 2025<br>Workshop</td>
-      </tr>
-      <tr class="r-up under-review">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge rev">Review</span></td>
-        <td>
-          <div class="pt-title">Are Schema-Bound Defences Sufficient Against Psychology-Informed Jailbreak of LLM Agents?</div>
-          <div class="pt-summary">PsyAgent-Bench evaluates cognitive-pressure attacks. Trust-Decay effect identified. StoicFirewall as mitigation layer against semantic steganography.</div>
-          <div class="pt-tags"><span class="pt-tag">LLM Agents</span><span class="pt-tag">jailbreak</span><span class="pt-tag">cognitive security</span></div>
-        </td>
-        <td class="pt-venue">ACM CCS 2026<br>LLM Security</td>
-      </tr>
-      <tr class="r-up under-review">
-        <td class="pt-year">2026</td>
-        <td><span class="pt-badge rev">Review</span></td>
-        <td>
-          <div class="pt-title">Surviving the Codec: Continuous Sparse Transduction for Acoustic Side-Channel Attacks over VoIP</div>
-          <div class="pt-summary">EvFlow-CTSSM with Latent Rectified Flow aligns VoIP-distorted embeddings via optimal transport. Preserves 2.67 bits mutual information per keystroke.</div>
-          <div class="pt-tags"><span class="pt-tag">VoIP</span><span class="pt-tag">optimal transport</span><span class="pt-tag">CT-SSM</span></div>
-        </td>
-        <td class="pt-venue">Interspeech 2026<br>Acoustic SC</td>
-      </tr>
-
-    </tbody>
-  </table>
-  <hr class="rule-single mt20" style="opacity:0.35">
+<!-- CONTACT -->
+<div class="info-section" id="contact">
+  <div class="info-label">Contact</div>
+  <div class="info-body" id="contactBody"></div>
 </div>
 
-<!-- ══════════════════════════
-     CLASSIFIEDS — SKILLS
-══════════════════════════════ -->
-<div id="classifieds" class="mt20">
-  <div class="classifieds-header">
-    <div class="classifieds-title">Classified Notices — Technical Repertoire</div>
-    <div class="classifieds-sub">Qualifications &amp; Accomplishments of the Researcher</div>
-  </div>
-  <div class="classifieds-grid">
-    <div class="classified-col r-up">
-      <div class="cl-head">Languages &amp; Frameworks</div>
-      <div class="cl-item"><strong>Python</strong> — Primary research language</div>
-      <div class="cl-item"><strong>PyTorch</strong> — Deep learning framework</div>
-      <div class="cl-item"><strong>CUDA</strong> — GPU acceleration</div>
-      <div class="cl-item"><strong>C++</strong> — Systems-level work</div>
-      <div class="cl-item"><strong>JavaScript</strong> — Web interfaces</div>
-      <div class="cl-item"><strong>LaTeX</strong> — Academic typesetting</div>
-    </div>
-    <div class="classified-col r-up">
-      <div class="cl-head">Specialised Domains</div>
-      <div class="cl-item"><strong>Acoustic Side-Channel Attacks</strong> (ASCA)</div>
-      <div class="cl-item"><strong>LLM Agent Security</strong> &amp; Jailbreaks</div>
-      <div class="cl-item"><strong>Adversarial Machine Learning</strong></div>
-      <div class="cl-item"><strong>Malware Classification</strong></div>
-      <div class="cl-item"><strong>Semantic Steganography</strong></div>
-      <div class="cl-item"><strong>Software Forensics</strong></div>
-    </div>
-    <div class="classified-col r-up">
-      <div class="cl-head">Academic Service &amp; Hobbies</div>
-      <div class="cl-item"><strong>Mentorship</strong> — Student research in systems security; rubric-based evaluation of undergraduate CS coursework</div>
-      <div class="cl-item"><strong>Tennis</strong> — Competitive recreational player</div>
-      <div class="cl-item"><strong>Strength Training</strong> — Dedicated practitioner</div>
-      <div class="cl-item"><strong>Running</strong> — Regular distance runner</div>
-    </div>
-  </div>
-  <hr class="rule-single mt20" style="opacity:0.35">
+<footer id="footer"></footer>
+
+<!-- STATUS BAR -->
+<div id="statusbar">
+  <span class="sb-item"><span class="sb-k">R</span>Research</span>
+  <span class="sb-sep">·</span>
+  <span class="sb-item"><span class="sb-k">W</span>Writing</span>
+  <span class="sb-sep">·</span>
+  <span class="sb-item"><span class="sb-k">A</span>About</span>
+  <span class="sb-sep">·</span>
+  <span class="sb-item"><span class="sb-k">C</span>Contact</span>
+  <span class="sb-sep">·</span>
+  <span class="sb-item"><span class="sb-k">S</span>Sound</span>
+  <span class="sb-right">vikrant.dev</span>
 </div>
-
-<!-- ══════════════════════════
-     ADVERTISEMENT — UNIVERSE
-══════════════════════════════ -->
-<div id="advertisement">
-  <div class="ad-outer r-up">
-    <div class="ad-inner">
-      <div class="ad-eyebrow">A Singular Attraction</div>
-      <div class="ad-headline">
-        Explore My<br><em>Universe</em>
-      </div>
-      <p class="ad-sub">
-        An immersive, three-dimensional, scroll-driven journey through
-        the researcher's constellation of works. Every paper is a planet
-        orbiting the central star of Security.
-      </p>
-      <a href="universe.html" class="ad-btn">Enter the Galaxy &nbsp;→</a>
-      <span class="ad-small">Rendered in WebGL · No prior astronomy required</span>
-    </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════
-     LETTERS / CONTACT
-══════════════════════════════ -->
-<div id="letters" class="mt8">
-  <hr class="rule-double mb20">
-  <div class="letters-grid">
-    <div class="letters-main r-up">
-      <div class="section-flag">Letters to the Editor</div>
-      <h2 class="letters-headline">Correspondence &amp; Collaboration</h2>
-      <p class="letters-deck">
-        The researcher welcomes communications from doctoral programmes,
-        research institutions, and fellow investigators.
-      </p>
-      <p class="letters-body">
-        Mr. Maurya is actively seeking doctoral positions and research collaborations
-        in the fields of security, adversarial machine learning, multimodal systems,
-        and hyperbolic representation learning. He is open to correspondence with
-        faculty, laboratory directors, and industry research groups whose work
-        intersects with the domains described in this gazette.
-      </p>
-      <p class="letters-body">
-        Enquiries may be directed by electronic post to the address noted opposite,
-        or through the professional channels listed. Signal contact is available upon
-        request and prior acquaintance.
-      </p>
-    </div>
-
-    <div class="col-rule"></div>
-
-    <div class="letters-aside r-up">
-      <div class="section-flag">Contact Channels</div>
-      <div class="contact-card mt14">
-        <div class="contact-card-head">Directory of the Author</div>
-        <div class="contact-row-item">
-          <span class="cri-k">Post</span>
-          <div class="cri-v"><a href="mailto:bikrant.acc.edu@icloud.com">bikrant.acc.edu@icloud.com</a></div>
-        </div>
-        <div class="contact-row-item">
-          <span class="cri-k">LinkedIn</span>
-          <div class="cri-v"><a href="https://linkedin.com/in/vikrant-vikram-a07418185" target="_blank" rel="noopener">vikrant-vikram-a07418185</a></div>
-        </div>
-        <div class="contact-row-item">
-          <span class="cri-k">GitHub</span>
-          <div class="cri-v"><a href="https://github.com/vikrant-vikram" target="_blank" rel="noopener">vikrant-vikram</a></div>
-        </div>
-        <div class="contact-row-item">
-          <span class="cri-k">Vitæ</span>
-          <div class="cri-v"><a href="resume.pdf" download="Bikrant_Bikram_Resume.pdf">Download PDF</a></div>
-        </div>
-        <div class="contact-row-item">
-          <span class="cri-k">Signal</span>
-          <div class="cri-v"><span>Available on request</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <hr class="rule-double mt20">
-</div>
-
-<!-- ══════════════════════════
-     FOOTER
-══════════════════════════════ -->
-<footer>
-  <div class="footer-inner">
-    <span class="footer-copy">
-      The Research Gazette &nbsp;·&nbsp; Bikrant Bikram Pratap Maurya &nbsp;·&nbsp;
-      IIIT-Delhi &nbsp;·&nbsp; Volume I, No. 1 &nbsp;·&nbsp; 2026
-    </span>
-    <span class="footer-ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
-    <span class="footer-copy">
-      All rights reserved &nbsp;·&nbsp; Printed for scholarly distribution
-    </span>
-  </div>
-</footer>
 
 <script>
-/* ── SCROLL REVEAL ── */
-(function () {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const delay = +(e.target.dataset.delay || 0);
-      setTimeout(() => e.target.classList.add('vis'), delay);
-      obs.unobserve(e.target);
-    });
-  }, { threshold: 0.08 });
+class AudioEngine {
+  constructor() { this.ctx = null; this.on = true; }
+  _ctx() {
+    if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  }
+  _tone(freq, dur, vol, type, t) {
+    vol = vol||.045; type = type||'sine'; t = t||0;
+    if (!this.on) return;
+    try {
+      const ctx = this._ctx();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.type = type;
+      o.frequency.setValueAtTime(freq, ctx.currentTime + t);
+      g.gain.setValueAtTime(0, ctx.currentTime + t);
+      g.gain.linearRampToValueAtTime(vol, ctx.currentTime + t + .004);
+      g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + t + dur);
+      o.start(ctx.currentTime + t);
+      o.stop(ctx.currentTime + t + dur + .02);
+    } catch(e) {}
+  }
+  tick()   { this._tone(1050, .055, .028); }
+  open()   { this._tone(420, .09, .048); this._tone(640, .11, .038, 'sine', .085); }
+  close()  { this._tone(640, .07, .038); this._tone(380, .09, .028, 'sine', .07); }
+  nav()    { [0,.055,.11].forEach((d,i)=> this._tone([520,700,920][i], .08, .025, 'sine', d)); }
+  filter() { this._tone(840, .07, .032, 'triangle'); }
+  hi()     { this._tone(880, .1, .05); this._tone(1100, .12, .04, 'sine', .1); }
+  lo()     { this._tone(880, .07, .04); this._tone(440, .12, .03, 'sine', .08); }
+}
 
-  /* Stagger pub rows */
-  document.querySelectorAll('.pub-table tbody tr').forEach((el, i) => {
-    el.dataset.delay = i * 60;
-  });
-  /* Stagger research cards */
-  document.querySelectorAll('.research-card').forEach((el, i) => {
-    el.dataset.delay = i * 80;
-  });
+// HAPTIC
+const hap = {
+  v: p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e) {} },
+  light: () => hap.v(8),
+  tap:   () => hap.v(15),
+  dbl:   () => hap.v([12,40,12]),
+  nav:   () => hap.v([8,20,8,20,8]),
+};
 
-  document.querySelectorAll('.r-up').forEach(el => obs.observe(el));
+const audio = new AudioEngine();
+
+// SOUND TOGGLE
+const soundBtn  = document.getElementById('soundBtn');
+const soundIcon = document.getElementById('soundIcon');
+const SVG_ON  = `<path d="M1 4h2l3-3v10L3 8H1V4z" fill="currentColor"/><path d="M8 2.5a5 5 0 010 7M9.5 1a7.5 7.5 0 010 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>`;
+const SVG_OFF = `<path d="M1 4h2l3-3v10L3 8H1V4z" fill="currentColor"/><line x1="8.5" y1="4" x2="11.5" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="11.5" y1="4" x2="8.5" y2="8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>`;
+
+soundBtn.addEventListener('click', () => {
+  audio.on = !audio.on;
+  soundBtn.classList.toggle('off', !audio.on);
+  soundIcon.innerHTML = audio.on ? SVG_ON : SVG_OFF;
+  hap.tap();
+  if (audio.on) audio.hi(); else audio.lo();
+});
+
+// RENDER ROWS
+
+/* ───────── DATA: loaded from published.bib + writing.bib ───────── */
+const MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function clean(v){
+  return v.replace(/\\&/g,'&').replace(/\\_/g,'_').replace(/\\%/g,'%').replace(/--/g,'\u2013')
+          .replace(/[{}]/g,'').replace(/~/g,' ').replace(/\s+/g,' ').trim();
+}
+function parseBib(src){
+  src=src.replace(/^\s*%.*$/gm,'');
+  const out=[], re=/@(\w+)\s*\{\s*([^,\s]+)\s*,/g; let m;
+  while((m=re.exec(src))){
+    const type=m[1].toLowerCase();
+    if(['comment','string','preamble'].includes(type)) continue;
+    let i=re.lastIndex, depth=1, start=i;
+    while(i<src.length&&depth>0){const c=src[i++]; if(c==='{')depth++; else if(c==='}')depth--;}
+    const body=src.slice(start,i-1); re.lastIndex=i;
+    const f={}, fr=/([\w-]+)\s*=\s*/g; let fm;
+    while((fm=fr.exec(body))){
+      let j=fr.lastIndex, val;
+      if(body[j]==='{'){let d=1,k=j+1; while(k<body.length&&d>0){const c=body[k++]; if(c==='{')d++; else if(c==='}')d--;} val=body.slice(j+1,k-1); fr.lastIndex=k;}
+      else if(body[j]==='"'){let k=j+1; while(k<body.length&&!(body[k]==='"'&&body[k-1]!=='\\'))k++; val=body.slice(j+1,k); fr.lastIndex=k+1;}
+      else{const k=body.slice(j).search(/[,\n]/); const end=k<0?body.length:j+k; val=body.slice(j,end); fr.lastIndex=end;}
+      f[fm[1].toLowerCase()]=clean(val);
+    }
+    out.push(toItem(type,m[2],f));
+  }
+  return out;
+}
+function fixName(n){const p=n.split(',').map(x=>x.trim()); return p.length===2?p[1]+' '+p[0]:n.trim();}
+function toItem(type,key,f){
+  const mo=f.month?(MONTHS[f.month.slice(0,3).toLowerCase()]||parseInt(f.month,10)||0):0;
+  const venue=f.booktitle||f.journal||f.howpublished||f.publisher||'';
+  const badge=f.badge||venue.replace(/['\u2019]\s*\d{2,4}.*$/,'').trim()||type;
+  const tags=(f.keywords||'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+  const authors=(f.author||'').split(/\s+and\s+/).filter(Boolean).map(fixName).join(', ');
+  return {id:key,y:+f.year||0,m:mo,date:(f.year||'')+(mo?'.'+String(mo).padStart(2,'0'):''),
+    title:f.title||key,venue,badge,tags,authors,abstract:f.abstract||'',
+    links:[['PDF',f.pdf],['DOI',f.doi&&(/^https?:/.test(f.doi)?f.doi:'https://doi.org/'+f.doi)],['Link',f.url]].filter(l=>l[1])};
+}
+const byDate=(a,b)=>(b.y-a.y)||(b.m-a.m);
+let PUBS=[], WRITING=[];
+async function loadBib(file){
+  const r=await fetch(file,{cache:'no-cache'}); if(!r.ok) throw new Error(file+' '+r.status);
+  return parseBib(await r.text()).sort(byDate);
+}
+
+/* ───────── Rows ───────── */
+function makeRow(item){
+  const row=document.createElement('div'); row.className='list-row';
+  const head=document.createElement('div'); head.className='row-head';
+  head.innerHTML=`<div class="row-date"><span class="row-dot"></span>${esc(item.date)}</div>
+    <div class="row-info"><div class="row-title">${esc(item.title)}</div><div class="row-venue">${esc(item.venue)}</div></div>
+    <div class="row-plus">+</div>`;
+  const body=document.createElement('div'); body.className='row-body';
+  const inner=document.createElement('div'); inner.className='row-inner';
+  const content=document.createElement('div'); content.className='row-inner-content';
+  content.innerHTML=(item.abstract?`<p class="row-abstract">${esc(item.abstract)}</p>`:'')+
+    (item.authors?`<p class="row-authors">${esc(item.authors)}</p>`:'')+
+    `<span class="row-badge">${esc(item.badge)}</span>`+
+    (item.links.length?`<div class="row-links">${item.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]} \u2197</a>`).join('')}</div>`:'');
+  inner.appendChild(content); body.appendChild(inner); row.appendChild(head); row.appendChild(body);
+  head.addEventListener('mouseenter',()=>{audio.tick();hap.light();});
+  head.addEventListener('click',()=>{
+    const was=row.classList.contains('open');
+    document.querySelectorAll('.list-row.open').forEach(r=>{if(r!==row){r.classList.remove('open');r.querySelector('.row-plus').textContent='+';}});
+    row.classList.toggle('open',!was); head.querySelector('.row-plus').textContent=!was?'\u00d7':'+';
+    if(!was){audio.open();hap.dbl();}else{audio.close();hap.tap();}
+  });
+  return row;
+}
+const matches=(it,f)=>f==='all'||it.badge===f||it.tags.includes(f);
+function renderAll(filter){
+  const rl=document.getElementById('res-list'), wl=document.getElementById('wri-list');
+  rl.innerHTML=''; wl.innerHTML='';
+  const rs=PUBS.filter(p=>matches(p,filter)), ws=WRITING.filter(w=>matches(w,filter));
+  rs.forEach(p=>rl.appendChild(makeRow(p))); ws.forEach(w=>wl.appendChild(makeRow(w)));
+  if(!rs.length) rl.innerHTML='<div class="empty">Nothing here for this filter.</div>';
+  if(!ws.length) wl.innerHTML='<div class="empty">Nothing here for this filter.</div>';
+}
+function renderSidebar(){
+  const all=[...PUBS,...WRITING], count=(arr,fn)=>{const m=new Map(); arr.forEach(i=>fn(i).forEach(k=>m.set(k,(m.get(k)||0)+1))); return [...m]};
+  const venues=count(PUBS,p=>[p.badge]), topics=count(all,i=>i.tags);
+  const grp=(label,list)=>list.length?`<div class="sb-group"><div class="sb-label">${label}</div>${list.map(([k,n])=>`<div class="f-item" data-filter="${esc(k)}"><span class="f-box"></span> ${esc(k)} <span class="f-ct">${n}</span></div>`).join('')}</div>`:'';
+  document.getElementById('sidebar').innerHTML=
+    `<div class="sb-group"><div class="sb-label">SHOW</div><div class="f-item active" data-filter="all"><span class="f-box"></span> All <span class="f-ct">${all.length}</span></div></div>`+
+    grp('VENUE',venues)+grp('TOPIC',topics);
+  document.querySelectorAll('.f-item').forEach(fi=>fi.addEventListener('click',()=>{
+    document.querySelectorAll('.f-item').forEach(f=>f.classList.toggle('active',f===fi));
+    renderAll(fi.dataset.filter); audio.filter(); hap.tap();
+  }));
+}
+
+/* ───────── SITE TEXT: loaded from site.json ───────── */
+async function loadSite(){
+  try{
+    const r=await fetch('site.json',{cache:'no-cache'}); if(!r.ok) throw 0;
+    const s=await r.json();
+    if(s.title) document.title=s.title;
+    document.getElementById('heroName').innerHTML=(s.name||[]).map(esc).join('<br>');
+    document.getElementById('heroMeta').innerHTML=(s.tagline||[]).map(t=>`<span class="hero-line">${esc(t)}</span>`).join('')+
+      (s.status?`<span class="hero-status"><span class="hero-pulse"></span>${esc(s.status)}</span>`:'');
+    const cv=document.getElementById('cvLink'); if(s.cv){cv.textContent=s.cv.label||'CV'; cv.href=s.cv.url;} else cv.remove();
+    const a=s.about||{}; document.getElementById('aboutBody').innerHTML=
+      `<h2>${esc(a.heading||'')}</h2>`+(a.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+    const c=s.contact||{}; document.getElementById('contactBody').innerHTML=
+      `<h2>${esc(c.heading||'')}</h2><p>${esc(c.text||'')}</p><div class="contact-row">`+
+      (c.links||[]).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')+'</div>';
+    document.getElementById('footer').innerHTML=(s.footer||[]).map(t=>`<span>${esc(t)}</span>`).join('');
+  }catch(e){ document.getElementById('heroName').textContent='site.json not found'; }
+}
+loadSite();
+(async()=>{
+  try{
+    [PUBS,WRITING]=await Promise.all([loadBib('published.bib'),loadBib('writing.bib').catch(()=>[])]);
+    document.getElementById('paperCount').textContent='('+PUBS.length+' paper'+(PUBS.length===1?'':'s')+')';
+    renderSidebar(); renderAll('all');
+  }catch(err){
+    document.getElementById('res-list').innerHTML='<div class="empty">Could not load published.bib ('+esc(err.message)+').</div>';
+  }
+})();
+
+const kf = document.getElementById('kf');
+let kfT;
+function flash(msg) {
+  kf.textContent = msg; kf.classList.add('show');
+  clearTimeout(kfT); kfT = setTimeout(() => kf.classList.remove('show'), 950);
+}
+
+const navMap = { R:'research', W:'writing', A:'about', C:'contact' };
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.metaKey || e.ctrlKey) return;
+  const k = e.key.toUpperCase();
+
+  if (k === 'S') {
+    soundBtn.click();
+    flash('S · Sound ' + (audio.on ? 'on' : 'off'));
+    return;
+  }
+  if (navMap[k]) {
+    document.getElementById(navMap[k])?.scrollIntoView({ behavior:'smooth', block:'start' });
+    flash(k + ' · ' + navMap[k].charAt(0).toUpperCase() + navMap[k].slice(1));
+    audio.nav(); hap.nav();
+    document.querySelectorAll('.n-item a').forEach(a => a.classList.toggle('active', a.dataset.key === k));
+  }
+});
+
+// SCROLL-ACTIVE NAV
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      document.querySelectorAll('.n-item a').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: .2, rootMargin: `-52px 0px -40% 0px` });
+
+['research','writing','about','contact'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) io.observe(el);
+});
+
+// CUSTOM CURSOR
+(function() {
+  const dot  = document.getElementById('c-dot');
+  const ring = document.getElementById('c-ring');
+  if (!dot) return;
+  let mx=0, my=0, rx=0, ry=0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.left = mx+'px'; dot.style.top = my+'px';
+  });
+  (function loop() {
+    rx += (mx-rx)*.11; ry += (my-ry)*.11;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(loop);
+  })();
+
+  // delegate hover class to body for dynamic rows
+  document.addEventListener('mouseover', e => {
+    const t = e.target;
+    if (t.closest && t.closest('.row-head, a, button, .f-item')) {
+      document.body.classList.add('on-link');
+    }
+  });
+  document.addEventListener('mouseout', e => {
+    const t = e.relatedTarget;
+    if (!t || !(t.closest && t.closest('.row-head, a, button, .f-item'))) {
+      document.body.classList.remove('on-link');
+    }
+  });
 })();
 </script>
 </body>
