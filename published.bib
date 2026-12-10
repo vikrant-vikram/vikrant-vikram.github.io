@@ -6,49 +6,68 @@
 %                url / doi / pdf (optional links)
 % ─────────────────────────────────────────────────────────────
 
-@inproceedings{decker2026,
-  title     = {DECKER: Detecting and Explaining Keyboard Keystroke Attacks via Acoustic Side-Channel Analysis},
-  author    = {Vikrant Vikram and Priyansh Meena and Arun Balaji Buduru},
-  booktitle = {AsiaCCS '26},
-  badge     = {AsiaCCS},
-  year      = {2026},
-  month     = {03},
-  keywords  = {side-channel}
+@inproceedings{10.1145/3779208.3805984,
+author = {Maurya*, Bikrant Bikram Pratap and Choudhury*, Nitin and Agarwal, Daksh and Buduru, Arun Balaji},
+title = {DECKER: Domain-invariant Embedding for Cross-Keyboard Extraction and Recognition},
+year = {2026},
+isbn = {9798400723568},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3779208.3805984},
+doi = {10.1145/3779208.3805984},
+abstract = {Acoustic side-channel attacks (ASCA) on keyboards pose a significant security risk, as keystrokes can be inferred from the typing acoustics, revealing sensitive information on laptops. Prior studies on ASCA are limited due to dataset constraints, which include a smaller number of users, keyboards, and environments. This limits the exploration of the potential of this attack vector across different keyboards, users, microphones, and ambient noise conditions.To this end, we introduce HEAR, a novel dataset designed to study ASCA along three axes: keyboard generalization, noise adaptation, and user bias. HEAR contains recordings from 53 participants using 37 different laptop keyboards, collected in three realistic settings: (i) captured via an external microphone, and (ii) captured through the user's own device microphone over no network channel noise, and (iii) captured while in a network streaming platform over VoIP. This enables controlled benchmarks for cross-user, cross-keyboard, and cross-environment evaluations in a wider scope.On HEAR, we establish a new ASCA benchmark that spans conventional features and pre-trained representations from both raw audio and spectrograms, in unimodal and multimodal settings. We further propose DECKER, a domain-invariant keystroke inference framework that works in a four-stage generalization strategy: (i) Keyboard Signature Normalization to reduce device coloration in the waveform domain, (ii) domain-adversarial disentanglement to suppress keyboard identity, (iii) supervised cross-keyboard contrastive alignment to enforce key consistency across devices, and (iv) Acoustic Style Randomization to synthesize unseen keyboard responses. To explore the potential depth of the attack, we further investigate a sentence-level inference attack that leverages a large language model (LLM) layer as a post-processing layer, refining the predicted keystroke sequences using linguistic context.Empirical results on HEAR show that DECKER improves keystroke identification over strong unimodal and multimodal baselines, especially in cross-keyboard and cross-user settings, and that the language-model rectification further boosts sequence recovery. These findings highlight that ASCA remains effective under diverse users, devices, and noisy environments, underscoring its practical security risk.},
+booktitle = {Proceedings of the ACM Asia Conference on Computer and Communications Security},
+pages = {1707–1720},
+numpages = {14},
+keywords = {Acoustic Side Channel Attack, ASCA, Keystroke Inference, Deep Learning, Domain Invariance, Cross-Keyboard Generalization, ECAPA-TDNN, Contrastive Learning, Adversarial Representation Learning, Audio Processing, Security and Privacy},
+location = {Bangalore, India},
+series = {ASIA CCS '26}
 }
 
-@inproceedings{interspeech2026,
-  title     = {Impact Analysis of Speech Representation Learning Models on Deepfake Speech Detection},
-  author    = {Vikrant Vikram and Mudit Verma and Hemant Kumar Kathania and Arun Balaji Buduru},
-  booktitle = {Interspeech '26},
-  badge     = {Interspeech},
+@inproceedings{choudhury26_interspeech,
+  title     = {{Impact Analysis of Speech Representation Learning Models for Acoustic Side-Channel Attack}},
+  author    = {Nitin Choudhury* and Bikrant Bikram Pratap Maurya* and Arun Balaji Buduru and Orchid Chetia Phukan},
   year      = {2026},
-  month     = {02},
-  keywords  = {audio-ml}
+  booktitle = {{Interspeech 2026}},
+  pages     = {761--765},
+  doi       = {10.21437/Interspeech.2026-3500},
+  issn      = {2958-1796},
 }
 
-@inproceedings{gocoma2026,
-  title     = {GoCoMA: Generative Context-aware Multi-task Architecture for Fraud Detection},
-  author    = {Vikrant Vikram and Prateek Rawat and Arun Balaji Buduru},
-  booktitle = {ICME '26},
-  badge     = {ICME},
-  year      = {2026},
-  month     = {01},
-  keywords  = {fraud}
-}
 
-@inproceedings{foca2026,
-  title     = {FOCA: Forensic Oscillation and Classification Analysis for Audio Deepfakes},
-  author    = {Vikrant Vikram and Vipasha Vaghela and Mudit Verma and Arun Balaji Buduru},
-  booktitle = {ICASSP '26},
-  badge     = {ICASSP},
-  year      = {2026},
-  month     = {01},
-  keywords  = {audio-ml}
-}
+@INPROCEEDINGS{11790899,
+  author={Choudhury*, Nitin and Maurya*, Bikrant Bikram Pratap and Kuwar*, Bhavinkumar Vinodbhai and Buduru, Arun Balaji},
+  booktitle={2026 IEEE International Conference on Multimedia and Expo (ICME)}, 
+  title={GoCoMA: Hyperbolic Multimodal Representation Fusion for Large Language Model-Generated Code Attribution}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-6},
+  abstract={Large Language Models (LLMs) trained on massive code corpora are now increasingly capable of generating code that is hard to distinguish from human-written code. This raises practical concerns, including security vulnerabilities and licensing ambiguity, and also motivates a forensic question: ‘Who (or which LLM) wrote this piece of code?’ We present GoCoMA, a multimodal framework that models an extrinsic hierarchy between (i) code stylometry, capturing higher-level structural and stylistic signatures, and (ii) image representations of binary pre-executable artifacts (BPEA), capturing lower-level, execution-oriented byte semantics shaped by compilation and toolchains. GoCoMA projects modality embeddings into a hyperbolic Poincaré ball, fuses them via a geodesic similarity-based cross-modal attention (GCSA) fusion mechanism, and back-projects the fused representation to Euclidean space for final LLM-source attribution. Experiments on two open-source benchmarks (CoDET-M4 and LLMAuthorBench) show that GoCoMA consistently outperforms unimodal and Euclidean multimodal baselines under identical evaluation protocols.},
+  keywords={Codes;Modeling;Large language models;Printing;Conferences;Equations;Watermarking;Training;Aluminum;Security;Code Authorship Attribution;Hyperbolic Learning;Multimodal Fusion;Large Language Models},
+  doi={10.1109/ICME66108.2026.11790899},
+  ISSN={1945-788X},
+  month={July},}
+
+
+@INPROCEEDINGS{11463291,
+  author={Choudhury*, Nitin and Pratap Maurya*, Bikrant Bikram and Chetia Phukan, Orchid and Buduru, Arun Balaji},
+  booktitle={ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)}, 
+  title={FOCA: Multimodal Malware Classification via Hyperbolic Cross-Attention}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={14357-14361},
+  keywords={Feeds;Antennas;Filtering;Filters;Circuits and systems;Protocols;HTTP;Fuses;Electronic components;Deep learning;Audio;Audio-Visual Learning;Binary;Classification;Hyperbolic Space;Malware;Multimodal;Visual},
+  doi={10.1109/ICASSP55912.2026.11463291}}
+
+
+
+
 
 @inproceedings{coral2025,
   title     = {CORAL: Cross-lingual Opinion and Reasoning Alignment for Low-Resource Languages},
-  author    = {Vikrant Vikram and Namita Mittal and Arun Balaji Buduru},
+  author    = {Bikrant et al},
   booktitle = {IJCNLP-AACL '25},
   badge     = {AACL},
   year      = {2025},
