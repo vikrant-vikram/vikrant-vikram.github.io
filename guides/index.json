@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "strix",
+    "title": "STRIX: A Complete Guide",
+    "date": "2026-12-30",
+    "summary": "An in-depth guide to STRIX, exploring its motivation, system architecture, security analysis workflow, configuration, and practical applications.",
+    "tags": ["guide", "cybersecurity", "security-analysis"],
+    "file": "strix.md"
+  }
+]
