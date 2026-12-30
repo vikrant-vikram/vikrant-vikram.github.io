@@ -1,9 +1,18 @@
 {
   "title": "Vikrant Vikram",
-  "name": ["VIKRANT", "VIKRAM"],
-  "tagline": ["AI for Security · Security for AI", "IIIT-Delhi · Infosys Research"],
+  "name": [
+    "VIKRANT",
+    "VIKRAM"
+  ],
+  "tagline": [
+    "AI for Security · Security for AI",
+    "IIIT-Delhi · Infosys Research"
+  ],
   "status": "Actively researching",
-  "cv": { "label": "CV", "url": "CV-Bikrant.pdf" },
+  "cv": {
+    "label": "CV",
+    "url": "resume.pdf"
+  },
   "about": {
     "heading": "Drawn to problems that resist easy answers.",
     "paragraphs": [
@@ -16,11 +25,26 @@
     "heading": "Let's connect.",
     "text": "Research collaborations, PhD inquiries, or anything worth a long conversation.",
     "links": [
-      { "label": "vikrant.vikram.in@iiitd.ac.in", "url": "mailto:vikrant.vikram.in@gmail.com" },
-      { "label": "Google Scholar", "url": "https://scholar.google.com/citations?hl=en&user=-aHqkv0AAAAJ" },
-      { "label": "GitHub", "url": "https://github.com/vikrant-vikram" },
-      { "label": "LinkedIn", "url": "https://linkedin.com/in/vikrant-vikram-a07418185" }
+      {
+        "label": "vikrant.vikram.in@gmail.com",
+        "url": "mailto:vikrant.vikram.in@gmail.com"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/vikrant-vikram"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/vikrant-vikram-a07418185"
+      }
     ]
   },
-  "footer": ["Vikrant Vikram · IIIT-Delhi", "AI for Security · Security for AI"]
+  "footer": [
+    "Vikrant Vikram · IIIT-Delhi",
+    "AI for Security · Security for AI"
+  ]
 }

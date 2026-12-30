@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vikrant Vikram</title>
+<meta name="claude:search" content="Personal academic portfolio of a security and AI researcher: an editorial, list-style page with publications, essays, long-form guides that open as their own pages, an about section and contact links. Light paper-and-forest-green design with keyboard shortcuts, sound and haptic feedback. Reads its content from bib, json and markdown files.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
@@ -420,11 +421,120 @@ footer {
 .sb-sep { opacity: .3; }
 .sb-right { margin-left: auto; opacity: .45; font-size: 8.5px; }
 
+/* GUIDES (list rows + detail pages) */
+.row-more {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 14px 0 0 10px; padding: 8px 16px;
+  font-size: 11px; letter-spacing: .06em; font-weight: 400;
+  color: var(--bg); background: var(--accent);
+  border-radius: 2px; text-decoration: none;
+  transition: background .15s;
+}
+.row-more:hover { background: var(--ink); }
+
+#guideView { display: none; padding-top: var(--nav-h); }
+body.in-guide #guideView { display: block; }
+body.in-guide .hero, body.in-guide .page-grid, body.in-guide .info-section { display: none; }
+
+.g-wrap {
+  display: grid; grid-template-columns: var(--side) minmax(0, 1fr);
+  min-height: calc(100vh - var(--nav-h) - var(--bar-h));
+  border-bottom: 1px solid var(--border);
+}
+.g-side {
+  border-right: 1px solid var(--border);
+  padding: 24px 18px 32px;
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h) - var(--bar-h));
+  overflow-y: auto; align-self: start;
+}
+.g-back {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; letter-spacing: .05em; color: var(--muted);
+  text-decoration: none; margin-bottom: 26px; transition: color .15s;
+}
+.g-back:hover { color: var(--accent); }
+.g-toc-label { font-size: 9px; letter-spacing: .15em; color: var(--muted); margin-bottom: 10px; }
+.g-toc a {
+  display: block; padding: 5px 0 5px 10px; margin-left: 1px;
+  border-left: 1px solid var(--border);
+  font-size: 11px; line-height: 1.45; color: var(--muted);
+  text-decoration: none; transition: color .15s, border-color .15s;
+}
+.g-toc a.sub { padding-left: 22px; }
+.g-toc a:hover { color: var(--ink); }
+.g-toc a.on { color: var(--accent); border-color: var(--accent); }
+
+.g-main { padding: 56px 40px 88px; min-width: 0; }
+.g-head { max-width: 720px; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+.g-title {
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(2.3rem, 5.5vw, 4.2rem); line-height: 1.02; letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.g-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 11px; letter-spacing: .05em; color: var(--muted); }
+.g-tag { color: var(--accent); }
+.g-sum { margin-top: 18px; max-width: 60ch; font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+.prose { max-width: 720px; font-size: 14.5px; line-height: 1.85; font-weight: 300; overflow-wrap: break-word; }
+.prose > *:first-child { margin-top: 0; }
+.prose h1, .prose h2 {
+  font-family: 'Cormorant Garamond', serif; font-weight: 400;
+  font-size: 2rem; line-height: 1.15; letter-spacing: -.01em; margin: 2.1em 0 .6em;
+}
+.prose h3 { font-size: 15px; font-weight: 500; margin: 1.8em 0 .5em; }
+.prose h4 { font-size: 13px; font-weight: 500; letter-spacing: .04em; margin: 1.6em 0 .4em; color: var(--muted); }
+.prose h1, .prose h2, .prose h3, .prose h4 { scroll-margin-top: calc(var(--nav-h) + 18px); }
+.prose p, .prose ul, .prose ol, .prose pre, .prose blockquote, .prose table, .prose figure { margin: 0 0 1.15em; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li { margin: .3em 0; }
+.prose strong { font-weight: 500; }
+.prose a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(59,107,82,.3); }
+.prose a:hover { border-color: var(--accent); }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.2em 0; }
+.prose img, .prose video { max-width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+.prose blockquote { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; color: var(--muted); }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: .85em; background: var(--accent-bg); padding: .15em .4em; border-radius: 2px;
+}
+.prose pre {
+  position: relative; background: var(--ink); color: #E8E6E0;
+  padding: 16px 18px; border-radius: 2px; overflow-x: auto;
+  font-size: 12.5px; line-height: 1.65; -webkit-overflow-scrolling: touch;
+}
+.prose pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.prose pre .copy {
+  position: absolute; top: 8px; right: 8px;
+  font: 400 10px 'DM Sans', sans-serif; letter-spacing: .06em;
+  color: #BDBAB2; background: rgba(255,255,255,.09); border: 0;
+  padding: 4px 9px; border-radius: 2px; cursor: pointer;
+}
+.prose pre .copy:hover { color: #fff; background: rgba(255,255,255,.18); }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 13px; max-width: 100%; }
+.prose th, .prose td { text-align: left; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+.prose th { font-weight: 500; color: var(--muted); font-size: 11px; letter-spacing: .06em; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in { color: #9FD3B5; }
+.hljs-string, .hljs-attr, .hljs-regexp { color: #E5C28A; }
+.hljs-number, .hljs-symbol, .hljs-meta { color: #E0A58F; }
+.hljs-title, .hljs-section, .hljs-name { color: #A9C7E8; }
+.hljs-comment, .hljs-quote { color: #8A877F; font-style: italic; }
+
+.g-nav { max-width: 720px; margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.g-nav a {
+  display: block; padding: 14px 16px; border: 1px solid var(--border); border-radius: 2px;
+  text-decoration: none; color: var(--ink); transition: border-color .15s, background .15s;
+}
+.g-nav a:hover { border-color: var(--accent); background: var(--accent-bg); }
+.g-nav a.next { grid-column: 2; text-align: right; }
+.g-nav small { display: block; font-size: 9px; letter-spacing: .14em; color: var(--muted); margin-bottom: 4px; }
+.g-nav span { font-size: 13px; line-height: 1.4; }
+.g-status { padding: 48px 32px; font-size: 12px; color: var(--muted); }
+
 /* RESPONSIVE */
 @media (max-width: 720px) {
   .page-grid { grid-template-columns: 1fr; }
   .info-section { grid-template-columns: 1fr; }
-  .sidebar { display: none; }
   .info-label { display: none; }
   .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
   .hero-meta { text-align: left; }
@@ -432,9 +542,65 @@ footer {
   .col-heads { grid-template-columns: 86px 1fr 36px; }
   .row-head   { grid-template-columns: 86px 1fr 36px; }
   .row-date   { padding-left: 14px; }
+  .row-plus   { width: 36px; }
   .row-inner-content { padding-left: 86px; }
   #statusbar  { gap: 10px; }
+  :root { --bar-h: 0px; }
+  #statusbar { display: none; }
+  #kf { top: 60px; right: 12px; }
+
+  nav { padding: 0 0 0 12px; }
+  .n-logo { padding-right: 12px; flex: none; }
+  .n-items { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .n-items::-webkit-scrollbar { display: none; }
+  .n-item a { padding: 0 12px; }
+  .n-key { display: none; }
+  .n-right { flex: none; padding: 0 12px 0 8px; gap: 6px; }
+  .sound-btn { font-size: 0; padding: 6px 8px; }
+  .sound-btn svg { width: 13px; height: 13px; }
+  .cv-link { padding: 5px 10px; }
+
+  .hero { padding: calc(var(--nav-h) + 30px) 18px 28px; }
+  .hero-meta { padding-bottom: 0; }
+
+  .sidebar {
+    display: flex; gap: 18px; position: static; height: auto; overflow-x: auto;
+    border-right: 0; border-bottom: 1px solid var(--border);
+    padding: 12px 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .sidebar::-webkit-scrollbar { display: none; }
+  .sb-group { display: flex; align-items: center; gap: 6px; margin: 0; flex: none; }
+  .sb-label { margin: 0 4px 0 0; padding: 0; border: 0; }
+  .f-item { padding: 7px 11px; border: 1px solid var(--border); border-radius: 2px; white-space: nowrap; }
+  .f-item.active { border-color: var(--accent); background: var(--accent-bg); }
+  .f-ct { display: none; }
+  .f-box { display: none; }
+
+  .sec-head { padding-left: 14px; padding-right: 14px; }
+  .col-heads { padding-left: 14px; padding-right: 14px; }
+  .row-inner-content { padding: 16px 16px 22px 86px; }
+  .row-more { margin-top: 12px; }
+  .info-body { padding: 36px 18px 40px; }
+  .contact-row { gap: 14px 18px; }
+  footer { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; }
+
+  .g-wrap { grid-template-columns: 1fr; }
+  .g-side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--border); padding: 14px 18px; }
+  .g-back { margin-bottom: 0; }
+  .g-toc, .g-toc-label { display: none; }
+  .g-main { padding: 28px 18px 64px; }
+  .g-nav { grid-template-columns: 1fr; }
+  .g-nav a.next { grid-column: 1; }
+  .prose { font-size: 15px; }
+  .prose h1, .prose h2 { font-size: 1.7rem; }
 }
+
+@media (hover: none) {
+  #c-dot, #c-ring { display: none; }
+  body { cursor: auto; }
+}
+html { -webkit-text-size-adjust: 100%; }
+a, button, .row-head, .f-item { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: reduce) {
   .row-body, .row-inner, .row-plus, #c-dot, #c-ring, .hero-pulse {
@@ -455,6 +621,7 @@ footer {
   <ul class="n-items">
     <li class="n-item"><a href="#research" data-key="R"><span class="n-key">R</span> Research</a></li>
     <li class="n-item"><a href="#writing"  data-key="W"><span class="n-key">W</span> Writing</a></li>
+    <li class="n-item"><a href="#guides"   data-key="G"><span class="n-key">G</span> Guides</a></li>
     <li class="n-item"><a href="#about"    data-key="A"><span class="n-key">A</span> About</a></li>
     <li class="n-item"><a href="#contact"  data-key="C"><span class="n-key">C</span> Contact</a></li>
   </ul>
@@ -466,14 +633,17 @@ footer {
       </svg>
       Sound
     </button>
-    <a href="resume.pdf" class="cv-link" id="cvLink">CV</a>
+    <a href="#" class="cv-link" id="cvLink">CV</a>
   </div>
 </nav>
+
+<!-- GUIDE DETAIL VIEW (filled by script) -->
+<div id="guideView"></div>
 
 <!-- HERO -->
 <div class="hero" id="top">
   <div>
-    <div class="hero-name"><span id="heroName"></span><span class="hero-sup"  id="paperCount" hidden ></span></div>
+    <div class="hero-name"><span id="heroName"></span><span class="hero-sup" id="paperCount"></span></div>
   </div>
   <div class="hero-meta" id="heroMeta"></div>
 </div>
@@ -495,6 +665,9 @@ footer {
 
     <div class="sec-head" id="writing">Writing</div>
     <div id="wri-list"></div>
+
+    <div class="sec-head" id="guides">Guides</div>
+    <div id="gui-list"></div>
   </main>
 </div>
 
@@ -517,6 +690,8 @@ footer {
   <span class="sb-item"><span class="sb-k">R</span>Research</span>
   <span class="sb-sep">·</span>
   <span class="sb-item"><span class="sb-k">W</span>Writing</span>
+  <span class="sb-sep">·</span>
+  <span class="sb-item"><span class="sb-k">G</span>Guides</span>
   <span class="sb-sep">·</span>
   <span class="sb-item"><span class="sb-k">A</span>About</span>
   <span class="sb-sep">·</span>
@@ -645,7 +820,9 @@ function makeRow(item){
   content.innerHTML=(item.abstract?`<p class="row-abstract">${esc(item.abstract)}</p>`:'')+
     (item.authors?`<p class="row-authors">${esc(item.authors)}</p>`:'')+
     `<span class="row-badge">${esc(item.badge)}</span>`+
+    (item.more?`<a class="row-more" href="${esc(item.more)}">Know more \u2192</a>`:'')+
     (item.links.length?`<div class="row-links">${item.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]} \u2197</a>`).join('')}</div>`:'');
+  const more=content.querySelector('.row-more'); if(more) more.addEventListener('click',()=>{audio.nav();hap.nav();});
   inner.appendChild(content); body.appendChild(inner); row.appendChild(head); row.appendChild(body);
   head.addEventListener('mouseenter',()=>{audio.tick();hap.light();});
   head.addEventListener('click',()=>{
@@ -683,11 +860,11 @@ async function loadSite(){
   try{
     const r=await fetch('site.json',{cache:'no-cache'}); if(!r.ok) throw 0;
     const s=await r.json();
-    if(s.title) document.title=s.title;
+    if(s.title){document.title=s.title;SITE_TITLE=s.title;}
     document.getElementById('heroName').innerHTML=(s.name||[]).map(esc).join('<br>');
     document.getElementById('heroMeta').innerHTML=(s.tagline||[]).map(t=>`<span class="hero-line">${esc(t)}</span>`).join('')+
       (s.status?`<span class="hero-status"><span class="hero-pulse"></span>${esc(s.status)}</span>`:'');
-    const cv=document.getElementById('cvLink'); if(s.cv){cv.textContent=s.cv.label||'CV'; cv.href=s.cv.url;} else cv.remove();
+    const cv=document.getElementById('cvLink'); if(s.cv){cv.textContent=s.cv.label||'CV'; cv.href=s.cv.url; cv.target='_blank'; cv.rel='noopener';} else cv.remove();
     const a=s.about||{}; document.getElementById('aboutBody').innerHTML=
       `<h2>${esc(a.heading||'')}</h2>`+(a.paragraphs||[]).map(p=>`<p>${esc(p)}</p>`).join('');
     const c=s.contact||{}; document.getElementById('contactBody').innerHTML=
@@ -697,11 +874,158 @@ async function loadSite(){
   }catch(e){ document.getElementById('heroName').textContent='site.json not found'; }
 }
 loadSite();
+
+/* ───────── GUIDES: guides/index.json + one .md or .html file per guide ───────── */
+let SITE_TITLE = document.title, GUIDES = [], curGuide = null;
+const GCACHE = {};
+const MARKED_URL = 'https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js';
+const HLJS_URL   = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js';
+const loadScript = src => new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+});
+async function ensureLibs(needMarked) {
+  if (needMarked && !window.marked) await loadScript(MARKED_URL).catch(() => {});
+  if (!window.hljs) await loadScript(HLJS_URL).catch(() => {});
+}
+const fmtDate = d => { const t = new Date(d); return isNaN(t) ? (d||'') : t.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }); };
+const gSlug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+async function loadGuides() {
+  const gl = document.getElementById('gui-list');
+  try {
+    const r = await fetch('guides/index.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    GUIDES = (Array.isArray(j) ? j : (j.guides || []))
+      .filter(g => g && g.slug && g.title)
+      .map(g => ({ ...g, slug: gSlug(g.slug), tags: g.tags || [], file: g.file || (gSlug(g.slug) + '.md') }))
+      .sort((a, b) => String(b.date||'').localeCompare(String(a.date||'')));
+  } catch (e) { GUIDES = []; }
+  gl.innerHTML = '';
+  if (!GUIDES.length) { gl.innerHTML = '<div class="empty">No guides yet.</div>'; return; }
+  GUIDES.forEach(g => gl.appendChild(makeRow({
+    date: String(g.date||'').slice(0, 7).replace('-', '.'), title: g.title,
+    venue: g.tags.join(' · '), abstract: g.summary || '', authors: '', badge: 'Guide',
+    links: [], more: '#guide-' + g.slug
+  })));
+}
+
+async function openGuide(slug) {
+  const body = document.body;
+  curGuide = slug;
+  body.classList.add('in-guide');
+  document.querySelectorAll('.n-item a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#guides'));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  const gv = document.getElementById('guideView');
+  const g = GUIDES.find(x => x.slug === slug);
+  const back = '<a class="g-back" href="#guides">\u2190 All guides</a>';
+  if (!g) { gv.innerHTML = `<div class="g-wrap"><aside class="g-side">${back}</aside><div class="g-status">That guide does not exist.</div></div>`; return; }
+  gv.innerHTML = `<div class="g-wrap"><aside class="g-side">${back}</aside><div class="g-status">Loading\u2026</div></div>`;
+  document.title = g.title + ' \u00b7 ' + SITE_TITLE;
+
+  let text = GCACHE[g.file];
+  try {
+    if (text == null) {
+      const r = await fetch('guides/' + g.file, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(r.status);
+      text = GCACHE[g.file] = await r.text();
+    }
+  } catch (e) {
+    if (curGuide === slug) gv.innerHTML = `<div class="g-wrap"><aside class="g-side">${back}</aside><div class="g-status">Could not load guides/${esc(g.file)}.</div></div>`;
+    return;
+  }
+  const isHtml = /\.html?$/i.test(g.file);
+  await ensureLibs(!isHtml);
+  if (curGuide !== slug) return;
+
+  const html = isHtml ? text : (window.marked ? marked.parse(text, { gfm: true }) : '<pre>' + esc(text) + '</pre>');
+  const idx = GUIDES.indexOf(g), prev = GUIDES[idx + 1], next = GUIDES[idx - 1];
+  gv.innerHTML = `<div class="g-wrap">
+    <aside class="g-side">${back}<div class="g-toc-label" id="gTocLabel">ON THIS PAGE</div><div class="g-toc" id="gToc"></div></aside>
+    <article class="g-main">
+      <header class="g-head">
+        <h1 class="g-title">${esc(g.title)}</h1>
+        <div class="g-meta" id="gMeta"></div>
+        ${g.summary ? `<p class="g-sum">${esc(g.summary)}</p>` : ''}
+      </header>
+      <div class="prose" id="gProse"></div>
+      <div class="g-nav">
+        ${prev ? `<a class="prev" href="#guide-${prev.slug}"><small>OLDER</small><span>${esc(prev.title)}</span></a>` : ''}
+        ${next ? `<a class="next" href="#guide-${next.slug}"><small>NEWER</small><span>${esc(next.title)}</span></a>` : ''}
+      </div>
+    </article></div>`;
+  const prose = document.getElementById('gProse');
+  prose.innerHTML = html;
+
+  // relative links and images resolve against guides/
+  const rel = v => v && !/^(https?:|data:|mailto:|tel:|#|\/)/i.test(v);
+  prose.querySelectorAll('img[src],video[src],source[src]').forEach(el => { const v = el.getAttribute('src'); if (rel(v)) el.setAttribute('src', 'guides/' + v); });
+  prose.querySelectorAll('a[href]').forEach(a => {
+    const v = a.getAttribute('href');
+    if (/^https?:/i.test(v)) { a.target = '_blank'; a.rel = 'noopener'; }
+    else if (rel(v)) { a.setAttribute('href', 'guides/' + v); a.target = '_blank'; a.rel = 'noopener'; }
+  });
+
+  // code: highlight + copy
+  prose.querySelectorAll('pre').forEach(pre => {
+    const code = pre.querySelector('code');
+    if (code && window.hljs) { try { hljs.highlightElement(code); } catch (e) {} }
+    const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy'; b.type = 'button';
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText((code || pre).textContent); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Press Ctrl+C'; }
+      hap.tap(); audio.filter(); setTimeout(() => b.textContent = 'Copy', 1400);
+    });
+    pre.appendChild(b);
+  });
+
+  // headings: ids + table of contents
+  const toc = document.getElementById('gToc'), used = {};
+  const heads = [...prose.querySelectorAll('h2, h3')];
+  heads.forEach(h => {
+    let id = gSlug(h.textContent) || 'section'; const n = used[id] = (used[id] || 0) + 1; if (n > 1) id += '-' + n;
+    h.id = id;
+    const a = document.createElement('a'); a.href = '#' + id; a.textContent = h.textContent;
+    if (h.tagName === 'H3') a.className = 'sub';
+    a.addEventListener('click', e => { e.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); audio.tick(); hap.light(); });
+    toc.appendChild(a);
+  });
+  if (heads.length < 2) { toc.style.display = 'none'; document.getElementById('gTocLabel').style.display = 'none'; }
+  else {
+    const links = [...toc.children];
+    const gio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) links.forEach((l, i) => l.classList.toggle('on', heads[i] === e.target));
+    }), { rootMargin: '-60px 0px -70% 0px' });
+    heads.forEach(h => gio.observe(h));
+  }
+
+  const words = (prose.textContent.match(/\S+/g) || []).length;
+  document.getElementById('gMeta').innerHTML =
+    [g.date ? `<span>${esc(fmtDate(g.date))}</span>` : '', `<span>${Math.max(1, Math.round(words / 200))} min read</span>`]
+      .concat(g.tags.map(t => `<span class="g-tag">${esc(t)}</span>`)).join('');
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('guide-')) { openGuide(h.slice(6).toLowerCase()); return; }
+  if (document.body.classList.contains('in-guide')) {
+    document.body.classList.remove('in-guide'); curGuide = null; document.title = SITE_TITLE;
+    requestAnimationFrame(() => {
+      const el = h && document.getElementById(h);
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+  }
+}
+window.addEventListener('hashchange', route);
+
+loadGuides().then(() => { route(); reobserve(); });
+
 (async()=>{
   try{
     [PUBS,WRITING]=await Promise.all([loadBib('published.bib'),loadBib('writing.bib').catch(()=>[])]);
-    document.getElementById('paperCount').textContent='('+PUBS.length+' paper'+(PUBS.length===1?'':'s')+')';
+    document.getElementById('paperCount').textContent='('+PUBS.filter(p=>p.badge!=='Under review').length+' accepted)';
     renderSidebar(); renderAll('all');
+    reobserve();
   }catch(err){
     document.getElementById('res-list').innerHTML='<div class="empty">Could not load published.bib ('+esc(err.message)+').</div>';
   }
@@ -714,7 +1038,7 @@ function flash(msg) {
   clearTimeout(kfT); kfT = setTimeout(() => kf.classList.remove('show'), 950);
 }
 
-const navMap = { R:'research', W:'writing', A:'about', C:'contact' };
+const navMap = { R:'research', W:'writing', G:'guides', A:'about', C:'contact' };
 
 document.addEventListener('keydown', e => {
   if (e.target.tagName==='INPUT' || e.target.tagName==='TEXTAREA' || e.metaKey || e.ctrlKey) return;
@@ -726,7 +1050,8 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (navMap[k]) {
-    document.getElementById(navMap[k])?.scrollIntoView({ behavior:'smooth', block:'start' });
+    if (document.body.classList.contains('in-guide')) location.hash = navMap[k];
+    else document.getElementById(navMap[k])?.scrollIntoView({ behavior:'smooth', block:'start' });
     flash(k + ' · ' + navMap[k].charAt(0).toUpperCase() + navMap[k].slice(1));
     audio.nav(); hap.nav();
     document.querySelectorAll('.n-item a').forEach(a => a.classList.toggle('active', a.dataset.key === k));
@@ -745,10 +1070,13 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: .2, rootMargin: `-52px 0px -40% 0px` });
 
-['research','writing','about','contact'].forEach(id => {
-  const el = document.getElementById(id);
-  if (el) io.observe(el);
-});
+function reobserve() {
+  ['research','writing','guides','about','contact'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { io.unobserve(el); io.observe(el); }
+  });
+}
+reobserve();
 
 // CUSTOM CURSOR
 (function() {
