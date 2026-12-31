@@ -6,5 +6,13 @@
     "summary": "An in-depth guide to STRIX, exploring its motivation, system architecture, security analysis workflow, configuration, and practical applications.",
     "tags": ["guide", "cybersecurity", "security-analysis"],
     "file": "strix.md"
-  }
+  },
+  {
+  "slug": "hear-dataset",
+  "title": "HEAR: A Comprehensive Acoustic Side-Channel Dataset",
+  "date": "2026-12-31",
+  "summary": "Official dataset accompanying our ACM AsiaCCS 2026 paper, DECKER, comprising acoustic recordings across diverse participants, keyboards, recording modalities, and environments for security research.",
+  "tags": ["dataset", "research", "side-channel", "audio"],
+  "file": "hear-dataset.md"
+}
 ]
